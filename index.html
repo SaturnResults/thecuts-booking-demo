@@ -1,0 +1,1064 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Book Online · The Cuts Beauty &amp; Massage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courgette&family=Jost:wght@300;400;500&family=Questrial&display=swap" rel="stylesheet">
+<style>
+  /* ============ The Cuts design tokens (from thecutsbeautyandmassage.co.uk) ============ */
+  :root{
+    --green:#3C6146; --green-dk:#2E4B36; --green-lt:#E4EDE6; --green-xl:#F2F7F3;
+    --mint:#FAFFFA; --sand:#F0EBE4; --white:#fff;
+    --ink:#0F191D; --ink-2:#3F4447; --muted:#6A7470; --line:#DCE3DD;
+    --gold:linear-gradient(100deg,#a87a22 0%,#e3c46a 22%,#f8e7a4 42%,#dcb85a 64%,#b0812a 100%);
+    --gold-solid:#D9B656; --gold-ink:#7A5A14; --danger:#A8442F;
+    --f-head:'Jost','Futura','Century Gothic',sans-serif;
+    --f-body:'Questrial','Helvetica Neue',Arial,sans-serif;
+    --f-script:'Courgette',Georgia,serif;
+    --r-md:16px; --r-lg:24px; --r-pill:999px;
+    --shadow:0 1px 2px rgba(15,25,29,.04),0 10px 30px rgba(15,25,29,.07);
+    --ease:cubic-bezier(.2,.7,.2,1);
+    --hour:66px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:var(--f-body);font-size:16px;line-height:1.5;color:var(--ink);background:var(--mint);-webkit-font-smoothing:antialiased}
+  body.has-mbar{padding-bottom:84px}
+  h1,h2,h3,h4{font-family:var(--f-head);font-weight:400;letter-spacing:-.025em;line-height:1.1;margin:0;text-wrap:balance}
+  p{margin:0}
+  a{color:inherit}
+  button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+  :focus-visible{outline:2px solid var(--green);outline-offset:2px}
+  img{display:block;max-width:100%}
+  [hidden]{display:none!important}
+  .eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+
+  /* Gold pill CTA, as on the site */
+  .btn-gold{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-family:var(--f-script);font-size:1.18rem;line-height:1.2;color:#15110a;background:var(--gold);border-radius:var(--r-pill);padding:.72rem 1.9rem;text-decoration:none;text-shadow:0 1px 0 rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(120,80,10,.22),0 4px 14px rgba(140,100,20,.22);transition:transform .15s var(--ease),filter .2s,box-shadow .2s}
+  .btn-gold:hover{filter:brightness(1.05) saturate(1.05)}
+  .btn-gold:active{transform:scale(.97)}
+  .btn-gold:disabled{filter:grayscale(1);opacity:.45;cursor:not-allowed;transform:none}
+  .btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.72rem 1.4rem;border-radius:var(--r-pill);border:1px solid var(--green);color:var(--green);text-decoration:none;font-size:.95rem;transition:background .15s}
+  .btn-ghost:hover{background:var(--green-xl)}
+  .link{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+
+  /* ============ Demo bar ============ */
+  .demobar{background:var(--ink);color:#fff;font-size:.8rem}
+  .demobar-in{max-width:1180px;margin:0 auto;padding:.5rem 16px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  .demotag{display:inline-flex;align-items:center;gap:.5rem;letter-spacing:.14em;text-transform:uppercase;font-size:.66rem;color:rgba(255,255,255,.72);white-space:nowrap}
+  .demotag::before{content:"";width:7px;height:7px;border-radius:50%;background:#e3c46a;box-shadow:0 0 0 3px rgba(227,196,106,.2)}
+  .viewswitch{display:flex;background:rgba(255,255,255,.09);border-radius:var(--r-pill);padding:3px}
+  .viewswitch button{padding:.38rem .95rem;border-radius:var(--r-pill);color:rgba(255,255,255,.72);font-size:.8rem;white-space:nowrap;transition:background .2s,color .2s}
+  .viewswitch button[aria-selected="true"]{background:#fff;color:var(--ink)}
+
+  /* ============ Ticker (site signature) ============ */
+  .ticker{background:#fff;border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;color:var(--green)}
+  .ticker-track{display:inline-flex;align-items:center;animation:tick 60s linear infinite;padding:.4rem 0}
+  .ticker-item{display:inline-flex;align-items:center;gap:1.2rem;padding-right:1.2rem;font-size:.9rem}
+  .ticker-item svg{width:28px;height:28px;color:var(--ink-2);flex:none}
+  @keyframes tick{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+
+  /* ============ Hero: green arch over massage photo ============ */
+  .hero{position:relative;overflow:hidden;background:#b39a84 url("https://static.wixstatic.com/media/9041bf_8806020915fc4ba8af21abd20ddba7a2f000.jpg") center 45%/cover no-repeat}
+  /* Arch carries the site's green Thai-pattern texture under a green wash */
+  .hero-arch{position:relative;color:#fff;text-align:center;width:130%;margin-left:-15%;padding:1.5rem calc(15% + 16px) 3.8rem;border-radius:0 0 50% 50%/0 0 150px 150px;background:linear-gradient(rgba(60,97,70,.9),rgba(60,97,70,.9)),var(--green) url("https://static.wixstatic.com/media/9041bf_a25ee95fd7e3431b97677cb95e0e9fca~mv2.jpg/v1/fill/w_900,h_685,al_c,q_80,enc_auto/9041bf_a25ee95fd7e3431b97677cb95e0e9fca~mv2.jpg") center/420px auto repeat;box-shadow:0 10px 30px rgba(15,25,29,.18)}
+  .brand{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--f-head);font-size:.98rem;letter-spacing:.01em;color:rgba(255,255,255,.95);text-decoration:none}
+  .brand svg{width:36px;height:36px;color:#fff}
+  .hero h1{font-size:clamp(2.3rem,6.2vw,4.2rem);margin:.7rem 0 .7rem;color:#fff}
+  .hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem 1.1rem;font-size:.92rem;color:rgba(255,255,255,.88)}
+  .hero-meta span{display:inline-flex;align-items:center;gap:.4rem}
+  .hero-meta .star{color:#f1d27a}
+  .hero-photo{height:170px}
+
+  /* ============ Client booking layout ============ */
+  .page{max-width:1180px;margin:-86px auto 0;padding:0 16px 4rem;position:relative}
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+  .layout.is-done{grid-template-columns:minmax(0,1fr)}
+  .layout.is-done .summary{display:none}
+  .panel{background:#fff;border-radius:var(--r-lg);box-shadow:var(--shadow);padding:26px 28px 30px;min-height:460px}
+  .summary{position:sticky;top:16px;background:#fff;border-radius:var(--r-lg);box-shadow:var(--shadow);padding:22px}
+  .anim{animation:fadeUp .32s var(--ease)}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}}
+
+  .panel-top{display:flex;align-items:center;gap:12px;margin-bottom:22px;min-height:38px}
+  .back{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none;transition:background .15s}
+  .back:hover{background:var(--green-xl)}
+  .stepper{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+  .stepper button{display:flex;align-items:center;gap:.45rem;font-size:.82rem;color:var(--muted);padding:.32rem .8rem .32rem .35rem;border-radius:var(--r-pill);transition:background .15s,color .15s}
+  .stepper .n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--sand);color:var(--ink-2);font-size:.72rem}
+  .stepper .cur button{background:var(--green-xl);color:var(--green)}
+  .stepper .cur .n{background:var(--green);color:#fff}
+  .stepper .done .n{background:var(--green-lt);color:var(--green)}
+  .stepper .done button:hover{color:var(--green)}
+  .stepper button:disabled{cursor:default}
+
+  .step-head h2{font-size:clamp(1.65rem,3.2vw,2.2rem)}
+  .step-head p{color:var(--muted);font-size:.95rem;margin-top:.4rem}
+
+  /* Services */
+  .search{display:flex;align-items:center;gap:.6rem;border:1px solid var(--line);border-radius:var(--r-pill);padding:.62rem 1rem;margin:20px 0 12px;background:var(--mint);color:var(--muted);transition:border-color .15s,box-shadow .15s}
+  .search:focus-within{border-color:var(--green);box-shadow:0 0 0 3px rgba(60,97,70,.12);background:#fff}
+  .search input{border:0;outline:0;background:transparent;font:inherit;color:var(--ink);flex:1;min-width:0}
+  .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:6px 2px 10px;margin:0 -2px 6px;position:sticky;top:0;background:#fff;z-index:2}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{white-space:nowrap;padding:.48rem 1rem;border-radius:var(--r-pill);border:1px solid var(--line);font-size:.88rem;color:var(--ink-2);display:inline-flex;gap:.4rem;align-items:center;transition:background .15s,border-color .15s,color .15s}
+  .chip:hover{border-color:var(--green)}
+  .chip[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#fff}
+  .chip-n{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--gold);color:#15110a;font-size:.7rem;display:grid;place-items:center}
+  .svc-group+.svc-group{margin-top:18px}
+  .svc-group h3{font-size:1.3rem;margin:8px 0 12px}
+  .svc{display:flex;gap:14px;align-items:flex-start;width:100%;padding:14px;border:1px solid var(--line);border-radius:var(--r-md);background:#fff;margin-bottom:10px;transition:border-color .15s,box-shadow .15s,background .15s}
+  .svc:hover{border-color:#b7c6ba}
+  .svc[aria-pressed="true"]{border-color:var(--green);background:var(--green-xl);box-shadow:inset 0 0 0 1px var(--green)}
+  .svc-thumb{flex:none;width:76px;height:76px;border-radius:12px;object-fit:cover;background:var(--sand)}
+  .svc-thumb.ph{display:grid;place-items:center;color:var(--green)}
+  .svc-thumb.ph svg{width:46px;height:46px}
+  .svc-body{flex:1;min-width:0;display:block}
+  .svc-name{display:block;font-family:var(--f-head);font-weight:500;font-size:1.06rem;letter-spacing:-.01em;line-height:1.25}
+  .svc-tag{display:inline-block;font-family:var(--f-body);font-weight:400;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;background:var(--gold);color:#15110a;padding:.12rem .55rem;border-radius:var(--r-pill);margin-left:.45rem;vertical-align:2px}
+  .svc-meta{display:block;font-size:.83rem;color:var(--muted);margin-top:3px}
+  .svc-meta .op{color:var(--gold-ink)}
+  .svc-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.86rem;color:var(--ink-2);margin-top:6px}
+  .svc-side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+  .svc-price{font-family:var(--f-head);font-size:1.08rem;font-weight:500;text-align:right;line-height:1.1}
+  .svc-price small{display:block;font-family:var(--f-body);font-size:.7rem;color:var(--muted);font-weight:400}
+  .svc-add{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--green);transition:background .15s,border-color .15s,transform .15s}
+  .svc[aria-pressed="true"] .svc-add{background:var(--green);border-color:var(--green);color:#fff}
+  .svc:active .svc-add{transform:scale(.9)}
+  .noresults{padding:28px 8px;text-align:center;color:var(--muted)}
+
+  /* Date & time */
+  .date-head{display:flex;justify-content:space-between;align-items:center;margin:22px 0 10px}
+  .date-head span{font-family:var(--f-head);font-size:1.15rem}
+  .date-nav{display:flex;gap:6px}
+  .date-nav button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .15s}
+  .date-nav button:hover{background:var(--green-xl)}
+  .dates{position:relative;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px;scroll-behavior:smooth}
+  .dates::-webkit-scrollbar{display:none}
+  .date{flex:none;width:62px;padding:.55rem 0 .45rem;border-radius:14px;border:1px solid var(--line);text-align:center;transition:background .15s,border-color .15s,color .15s}
+  .date:hover:not(:disabled){border-color:var(--green)}
+  .date .dw{display:block;font-size:.74rem;color:var(--muted)}
+  .date .dn{display:block;font-family:var(--f-head);font-size:1.4rem;line-height:1.15}
+  .date .dx{display:flex;justify-content:center;align-items:center;height:12px;font-size:.62rem;color:var(--muted)}
+  .date[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+  .date[aria-pressed="true"] .dw,.date[aria-pressed="true"] .dx{color:rgba(255,255,255,.8)}
+  .date:disabled{opacity:.45;cursor:not-allowed}
+  .op-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+  .legend{display:flex;align-items:center;gap:.5rem;font-size:.82rem;color:var(--muted);margin-top:10px}
+  .slot-group h4{font-family:var(--f-body);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px}
+  .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
+  .slot{padding:.62rem .3rem;border:1px solid var(--line);border-radius:12px;text-align:center;font-size:.95rem;font-variant-numeric:tabular-nums;transition:background .15s,border-color .15s,color .15s}
+  .slot:hover{border-color:var(--green)}
+  .slot .off{display:block;font-size:.64rem;color:var(--gold-ink);line-height:1.1}
+  .slot[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+  .slot[aria-pressed="true"] .off{color:#f1d27a}
+  .noslots{text-align:center;padding:32px 12px;color:var(--ink-2)}
+  .noslots b{display:block;font-family:var(--f-head);font-weight:400;font-size:1.25rem;margin-bottom:6px;color:var(--ink)}
+  .noslots .btn-ghost{margin-top:14px}
+
+  /* Details */
+  .form{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin-top:20px}
+  .full{grid-column:1/-1}
+  .field label{display:block;font-size:.84rem;color:var(--ink-2);margin-bottom:6px}
+  .opt{color:var(--muted);font-size:.76rem}
+  .field input,.field textarea{width:100%;font:inherit;padding:.74rem .9rem;border:1px solid var(--line);border-radius:12px;background:var(--mint);color:var(--ink);transition:border-color .15s,box-shadow .15s,background .15s}
+  .field textarea{resize:vertical;min-height:84px}
+  .field input:focus,.field textarea:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 3px rgba(60,97,70,.12);background:#fff}
+  .field.err input{border-color:var(--danger)}
+  .field .msg{font-size:.78rem;color:var(--danger);margin-top:5px}
+  .check{display:flex;gap:.6rem;align-items:center;font-size:.9rem;color:var(--ink-2);cursor:pointer}
+  .check input{accent-color:var(--green);width:18px;height:18px;margin:0}
+  .info-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px}
+  .info{display:flex;gap:10px;align-items:flex-start;padding:14px;border-radius:14px;background:var(--sand)}
+  .info svg{flex:none;color:var(--green);margin-top:1px}
+  .info b{display:block;font-weight:400;font-size:.9rem;line-height:1.3}
+  .info span{display:block;font-size:.8rem;color:var(--ink-2);margin-top:2px}
+
+  /* Summary */
+  .sum-venue{display:flex;gap:12px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line)}
+  .sum-venue img{width:56px;height:56px;border-radius:12px;object-fit:cover;background:var(--sand);flex:none}
+  .sum-venue b{display:block;font-family:var(--f-head);font-weight:500;font-size:1rem;line-height:1.2}
+  .sum-venue span{font-size:.8rem;color:var(--muted)}
+  .sum-when{display:flex;gap:.7rem;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+  .sum-when svg{color:var(--green);flex:none;margin-top:1px}
+  .sum-when b{display:block;font-weight:400}
+  .sum-when span{color:var(--muted);font-size:.84rem}
+  .sum-items{list-style:none;margin:0;padding:6px 0;border-bottom:1px solid var(--line)}
+  .sum-items li{display:flex;align-items:flex-start;gap:10px;padding:8px 0}
+  .sum-items .nm{flex:1;font-size:.92rem;line-height:1.3}
+  .sum-items small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
+  .sum-items .pr{font-size:.92rem;font-variant-numeric:tabular-nums}
+  .rm{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:var(--muted);flex:none;transition:background .15s,color .15s}
+  .rm:hover{background:var(--sand);color:var(--ink)}
+  .sum-empty{padding:24px 0;color:var(--muted);font-size:.9rem;text-align:center;border-bottom:1px solid var(--line)}
+  .sum-total{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 2px;font-family:var(--f-head);font-size:1.2rem;font-weight:500;font-variant-numeric:tabular-nums}
+  .sum-save{font-size:.8rem;color:var(--gold-ink);text-align:right}
+  .summary .btn-gold{width:100%;margin-top:16px}
+  .sum-note{font-size:.76rem;color:var(--muted);text-align:center;margin-top:10px}
+
+  /* Mobile bottom bar */
+  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none;align-items:center;gap:12px;box-shadow:0 -8px 24px rgba(15,25,29,.08)}
+  .mbar-info{flex:1;min-width:0}
+  .mbar-info b{display:block;font-family:var(--f-head);font-size:1.2rem;font-weight:500;line-height:1.2}
+  .mbar-info span{display:block;font-size:.8rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mbar .btn-gold{padding:.62rem 1.4rem;flex:none}
+
+  /* Confirmation */
+  .done{max-width:600px;margin:0 auto;text-align:center;padding:6px 0 4px}
+  .done-mark{width:74px;height:74px;border-radius:50%;background:var(--gold);display:grid;place-items:center;margin:0 auto 18px;color:#15110a;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 20px rgba(140,100,20,.25);animation:pop .55s var(--ease)}
+  @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+  .done h2{font-size:clamp(2rem,4.4vw,2.7rem);margin-top:8px}
+  .done .lead{color:var(--ink-2);margin:.7rem auto 0;max-width:46ch}
+  .done-card{text-align:left;margin:26px 0 22px;border:1px solid var(--line);border-radius:var(--r-md);padding:6px 20px 16px;background:var(--mint)}
+  .done-card .sum-when{border-bottom:1px solid var(--line)}
+  .done-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .done-links{margin-top:22px;font-size:.9rem;color:var(--muted);display:flex;gap:.4rem 1.2rem;justify-content:center;flex-wrap:wrap}
+  .demo-note{margin-top:18px;font-size:.76rem;color:var(--muted)}
+
+  /* Footer */
+  .foot{max-width:1180px;margin:0 auto;padding:26px 16px 36px;display:flex;flex-wrap:wrap;gap:14px 36px;justify-content:space-between;color:var(--ink-2);font-size:.85rem;border-top:1px solid var(--line)}
+  .foot b{font-family:var(--f-head);font-weight:500;font-size:.98rem;color:var(--ink)}
+  .foot a{text-decoration:none}
+  .foot a:hover{text-decoration:underline}
+
+  /* ============ Salon diary (front desk) ============ */
+  .admin{max-width:1180px;margin:0 auto;padding:30px 16px 60px}
+  .admin-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+  .admin-head h1{font-size:clamp(2.1rem,4.4vw,3rem);margin-top:6px}
+  .daynav{display:flex;align-items:center;gap:8px;background:#fff;border-radius:var(--r-pill);box-shadow:var(--shadow);padding:5px}
+  .daynav .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;transition:background .15s}
+  .daynav .ic:hover{background:var(--green-xl)}
+  .daylbl{font-family:var(--f-head);font-size:1.05rem;min-width:180px;text-align:center}
+  .today-btn{font-size:.8rem;padding:.42rem .9rem;border-radius:var(--r-pill);background:var(--green);color:#fff}
+  .today-btn:disabled{opacity:.4;cursor:default}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+  .stat{background:#fff;border-radius:var(--r-md);box-shadow:var(--shadow);padding:16px 18px}
+  .stat span{font-size:.78rem;color:var(--muted)}
+  .stat b{display:block;font-family:var(--f-head);font-weight:400;font-size:2rem;letter-spacing:-.02em;line-height:1.15;margin-top:2px;font-variant-numeric:tabular-nums}
+  .stat small{font-size:.78rem;color:var(--ink-2)}
+  .stat.hl{background:var(--green);color:#fff}
+  .stat.hl span,.stat.hl small{color:rgba(255,255,255,.78)}
+  .diary-card{background:#fff;border-radius:var(--r-lg);box-shadow:var(--shadow);overflow:hidden}
+  .diary-scroll{overflow-x:auto}
+  .diary{display:grid;grid-template-columns:58px repeat(4,minmax(150px,1fr));min-width:680px}
+  .d-head{padding:12px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);background:#fff}
+  .d-head.g{border-left:0}
+  .d-head b{display:block;font-family:var(--f-head);font-weight:500;font-size:.95rem}
+  .d-head span{font-size:.74rem;color:var(--muted)}
+  .d-body{position:relative;height:calc(var(--hour) * 10);margin:12px 0 14px}
+  .d-times span{position:absolute;right:9px;font-size:.72rem;color:var(--muted);transform:translateY(-50%);font-variant-numeric:tabular-nums}
+  .d-col{border-left:1px solid var(--line);background-image:linear-gradient(to bottom,var(--line) 1px,transparent 1px),linear-gradient(to bottom,transparent calc(var(--hour)/2),#EFF3EF calc(var(--hour)/2),#EFF3EF calc(var(--hour)/2 + 1px),transparent calc(var(--hour)/2 + 1px));background-size:100% var(--hour)}
+  .appt{position:absolute;left:5px;right:5px;border-radius:8px;padding:4px 8px;font-size:.74rem;line-height:1.25;overflow:hidden;border-left:3px solid;cursor:default}
+  .appt b{display:block;font-weight:400;font-size:.8rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .appt .a-t{display:block;color:var(--muted);font-size:.68rem;font-variant-numeric:tabular-nums}
+  .appt .a-c{display:block;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .appt.tiny{padding:2px 8px;display:flex;align-items:center}
+  .appt.tiny .a-t,.appt.tiny .a-c{display:none}
+  .appt.short{padding:3px 8px}
+  .appt.short .a-t{display:none}
+  .appt.short .a-c{font-size:.68rem;color:var(--muted)}
+  .t-massage{background:#E4EDE6;border-color:var(--green)}
+  .t-beauty{background:#F5EEE2;border-color:#C9A050}
+  .t-hair{background:#ECEFF0;border-color:#5D676B}
+  .appt.online{background:#FFF7DD;border-color:#C79A2E;box-shadow:inset 0 0 0 1px #E7CC7A}
+  .a-tag{display:inline-block;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;background:var(--gold);color:#15110a;border-radius:4px;padding:0 4px;margin-right:4px;vertical-align:1px}
+  .appt.past{opacity:.5}
+  .now-line{position:absolute;left:0;right:0;height:2px;background:#C0533A;z-index:3;pointer-events:none}
+  .now-line.first::before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:#C0533A}
+  .d-legend{display:flex;flex-wrap:wrap;gap:8px 18px;padding:12px 16px;border-top:1px solid var(--line);font-size:.78rem;color:var(--ink-2)}
+  .d-legend span{display:inline-flex;align-items:center;gap:6px}
+  .d-legend i{width:12px;height:12px;border-radius:3px;border-left:3px solid}
+  .d-legend i.online{background:#FFF7DD;border-color:#C79A2E}
+  .online-sec{margin-top:28px}
+  .online-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+  .online-head h2{font-size:1.6rem}
+  .ob{display:grid;grid-template-columns:170px minmax(0,1fr) 190px 80px auto;gap:6px 18px;align-items:center;background:#fff;border-radius:var(--r-md);box-shadow:var(--shadow);padding:14px 18px;margin-bottom:10px}
+  .ob-when b{display:block;font-family:var(--f-head);font-weight:500}
+  .ob-when span,.ob-client span{display:block;font-size:.8rem;color:var(--muted)}
+  .ob-svc{font-size:.9rem}
+  .ob-svc span{display:block;font-size:.72rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+  .ob-client{font-size:.9rem;min-width:0;overflow-wrap:anywhere}
+  .ob-total{font-family:var(--f-head);font-size:1.1rem;text-align:right;font-variant-numeric:tabular-nums}
+  .ob-acts{display:flex;gap:6px;justify-content:flex-end}
+  .btn-sm{font-size:.78rem;padding:.4rem .8rem;border-radius:var(--r-pill);border:1px solid var(--line);white-space:nowrap;transition:border-color .15s,color .15s}
+  .btn-sm:hover{border-color:var(--green);color:var(--green)}
+  .btn-sm.del:hover{border-color:var(--danger);color:var(--danger)}
+  .empty{border:1px dashed #c9d3cb;border-radius:var(--r-md);padding:26px;text-align:center;color:var(--muted);font-size:.92rem}
+  .ob.flash{animation:flash 1.6s var(--ease)}
+  @keyframes flash{0%,30%{box-shadow:0 0 0 2px #e3c46a,var(--shadow)}}
+
+  /* ============ Responsive ============ */
+  @media (max-width:900px){
+    .layout{grid-template-columns:minmax(0,1fr)}
+    .summary{display:none}
+    .mbar.show{display:flex}
+    .page{margin-top:-64px}
+    .panel{padding:20px 16px 24px;border-radius:20px}
+    .hero-photo{height:120px}
+    .ob{grid-template-columns:1fr auto;gap:8px 14px}
+    .ob-svc,.ob-client{grid-column:1/-1}
+    .ob-total{grid-row:1;grid-column:2}
+    .ob-acts{grid-column:1/-1;justify-content:flex-start}
+  }
+  @media (max-width:700px){
+    .info-cards{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .demotag span{display:none}
+  }
+  @media (max-width:560px){
+    .form{grid-template-columns:1fr}
+    .hero-arch{width:150%;margin-left:-25%;padding:1.2rem calc(25% + 16px) 3rem;border-radius:0 0 50% 50%/0 0 80px 80px}
+    .hero-meta{font-size:.84rem}
+    .svc{padding:12px;gap:12px}
+    .svc-thumb{width:60px;height:60px}
+    .stepper button{padding:.3rem .55rem .3rem .3rem;font-size:.78rem}
+    .stepper .lbl{display:none}
+    .stepper .cur .lbl{display:inline}
+    .daylbl{min-width:0;font-size:.95rem}
+    .admin-head{align-items:stretch}
+    .daynav{justify-content:space-between}
+    .stat{padding:14px}
+    .stat b{font-size:1.6rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- The Cuts line-art mark, traced from the site's ticker icon -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cuts-mark" viewBox="18 26 144 148">
+    <g fill="currentColor">
+      <path d="M121.416 119.218c-.313 0-.627-.093-.904-.287l-14.622-10.248c-.086.01-.175.057-.253.183-.107.176-.093.341.041.49l3.531 3.895c.59.65.543 1.659-.103 2.252a1.578 1.578 0 0 1-2.238-.104l-3.531-3.897a3.588 3.588 0 0 1-.401-4.303 3.509 3.509 0 0 1 3.961-1.577c.174.048.359.133.507.237l14.92 10.458a1.6 1.6 0 0 1 .394 2.219 1.585 1.585 0 0 1-1.302.682z"/>
+      <path d="M149.526 146.589c-2.53 0-4.927-.405-6.883-.82-4.977-1.055-14.074-9.214-15.093-10.141-7.523-5.059-15.148-6.151-15.224-6.161-4.036-.54-8.157-.374-12.247.5-.354.145-.959.419-1.571.692-1.846.827-3.749 1.678-5.475 1.377-1.637-.291-3.072-1.131-4.038-2.368-.229-.291-.93-1.183-.624-2.243.144-.496.741-1.098 1.226-1.268l16.828-7.599c2.439-.865 8.135-1.802 12.504-2.446a11.351 11.351 0 0 1 5.343.5l.347.121c.935.323 1.87.65 2.83.896l14.61 4.933c.108.042 2.79 1.104 5.669 1.47 2.056.263 4.234-.36 5.97-1.712l13.508-10.511a1.58 1.58 0 0 1 2.223.285 1.603 1.603 0 0 1-.284 2.237l-13.508 10.511c-2.393 1.863-5.412 2.724-8.307 2.352-3.292-.419-6.238-1.59-6.362-1.64l-14.416-4.869c-.932-.235-1.949-.586-2.965-.939l-.344-.118a8.188 8.188 0 0 0-3.858-.362c-5.895.868-10.192 1.688-11.791 2.25l-15.279 6.898c.385.242.808.398 1.267.479.741.137 2.357-.576 3.638-1.149.682-.304 1.355-.605 1.987-.837 4.657-1.014 9.142-1.195 13.539-.6.339.045 8.404 1.178 16.747 6.813 2.776 2.499 10.29 8.783 13.802 9.527 3.62.768 8.929 1.517 13.168-.868.896-.503 1.81-.97 2.738-1.405 2.763-1.299 5.786-2.339 9.24-3.183l9.601-2.337a1.581 1.581 0 0 1 1.912 1.174 1.594 1.594 0 0 1-1.169 1.925l-9.598 2.337c-3.247.792-6.075 1.764-8.647 2.972a38.63 38.63 0 0 0-2.53 1.297c-2.713 1.532-5.682 2.03-8.484 2.03z"/>
+      <path d="M43.391 126.291a1.59 1.59 0 0 1-1.554-1.29 1.595 1.595 0 0 1 1.253-1.87l2.959-.578c.88-.149 1.692.4 1.858 1.261a1.595 1.595 0 0 1-1.253 1.87l-2.958.578a1.691 1.691 0 0 1-.305.029z"/>
+      <path d="M103.025 105.756c-.65 0-1.26-.406-1.492-1.057-1.226-3.449-1.955-5.497-2.305-6.758a1.773 1.773 0 0 1-.313-.628 1.602 1.602 0 0 1 .077-1.007c.048-.251.174-.4.361-.529.193-.187.435-.329.713-.398a1.57 1.57 0 0 1 1.724.694c.084.128.151.27.196.415h.003c.139.424 2.527 7.135 2.527 7.135a1.598 1.598 0 0 1-1.491 2.133z"/>
+      <path d="M100.313 98.607c-.17 0-.344-.028-.514-.086-5.128-1.771-10.259-5.199-15.251-10.186a1.6 1.6 0 0 1-.009-2.254 1.577 1.577 0 0 1 2.24-.009c4.65 4.646 9.377 7.818 14.048 9.432a1.596 1.596 0 0 1-.514 3.103z"/>
+      <path d="M76.884 81.071c-.265 0-.533-.067-.779-.208-2.83-1.612-6.013-2.671-9.465-3.148-4.671-.647-9.663-.14-14.952.391-10.577 1.067-21.511 2.162-29.919-6.393a1.583 1.583 0 0 1-.457-1.147c.007-.429.184-.837.493-1.131.376-.36 9.353-8.713 24.54-6.507a1.592 1.592 0 0 1 1.341 1.806c-.125.872-.923 1.494-1.795 1.349-10.442-1.526-17.705 2.581-20.562 4.61 7.174 6.144 16.36 5.217 26.044 4.241 5.24-.526 10.663-1.072 15.697-.377 3.852.531 7.416 1.721 10.596 3.532a1.598 1.598 0 0 1 .598 2.173 1.582 1.582 0 0 1-1.38.809z"/>
+      <path d="M101.282 97.673c-.129 0-.26-.016-.389-.048a1.597 1.597 0 0 1-1.15-1.936c1.155-4.606 4.129-20.803-6.046-35.845-1.575-2.335-3.497-4.568-5.714-6.642-14.595-13.542-38.34-19.746-54.088-5.03a37.345 37.345 0 0 0-2.957 3.12c-2.187 2.563-4.084 5.589-5.489 8.751a36.722 36.722 0 0 0-2.249 6.782 1.59 1.59 0 0 1-1.898 1.2 1.595 1.595 0 0 1-1.193-1.91 39.768 39.768 0 0 1 2.448-7.374c1.527-3.439 3.593-6.732 5.975-9.525a40.544 40.544 0 0 1 3.206-3.38c17.134-16.029 42.748-9.493 58.145 4.791.003.005.26.242.265.247 2.383 2.228 4.463 4.644 6.17 7.175 10.916 16.14 7.734 33.485 6.498 38.417a1.586 1.586 0 0 1-1.534 1.207z"/>
+      <path d="m22.754 67.666-.674-.598-.655-.147-1.387-.637c.003-.012.005-.026.009-.038L20 66.224l.096-.19.031-.055c.048-.118.108-.227.181-.33 1.618-2.861 8.979-14.049 25.951-15.453 14.612-1.18 22.707 5.955 27.56 10.229 1.423 1.256 2.654 2.339 3.452 2.657a1.6 1.6 0 0 1 .889 2.07 1.583 1.583 0 0 1-2.058.894c-1.306-.522-2.658-1.714-4.372-3.222-4.764-4.196-11.97-10.539-25.212-9.449-15.795 1.306-22.327 11.783-23.477 13.87l-.029.052c-.062.13-.134.253-.211.351l-.017-.014a.826.826 0 0 0-.03.032z"/>
+      <path d="M98.228 87.772c-.304 0-.612-.088-.884-.273-4.215-2.861-9.164-4.208-13.966-3.778-1.623.144-3.225.344-4.815.541-5.68.711-11.554 1.443-17.615-.548-4.248-1.391-7.918-3.473-10.613-6.019a1.602 1.602 0 0 1-.07-2.254 1.579 1.579 0 0 1 2.24-.071c2.359 2.228 5.618 4.065 9.426 5.314 5.391 1.766 10.662 1.11 16.245.415 1.626-.202 3.266-.406 4.925-.554 5.511-.502 11.198 1.041 16.015 4.31.725.493.918 1.482.428 2.212a1.583 1.583 0 0 1-1.316.705z"/>
+      <path d="M96.325 62.628c-.521 0-1.03-.258-1.332-.73a1.602 1.602 0 0 1 .471-2.204c1.882-1.223 3.325-2.833 4.287-4.786 3.577-7.28-.88-16.872-9.938-21.383-4.445-2.217-9.309-2.883-13.682-1.885-4.256.976-7.54 3.423-9.247 6.895-.163.344-.328.713-.468 1.085a1.576 1.576 0 0 1-2.041.929 1.595 1.595 0 0 1-.923-2.053c.17-.455.37-.906.581-1.354 2.147-4.367 6.19-7.417 11.396-8.609 5.083-1.162 10.694-.405 15.79 2.136 10.622 5.289 15.724 16.799 11.372 25.653-1.221 2.477-3.039 4.513-5.408 6.05a1.583 1.583 0 0 1-.858.256z"/>
+      <path d="M55.172 137.387c-.473 0-.93-.04-1.37-.118-1.975-.353-3.569-1.465-4.736-3.304l-1.542-3.217-2.771-.747c-1.475-.699-2.965-2.2-2.919-4.188l-.889-.272a4.208 4.208 0 0 1-2.713-2.551l-.765-2.008c-1.735.054-4.927-.035-7.01-1.169a3.005 3.005 0 0 1-1.549-2.816c.052-.861.402-2.378.846-4.3.595-2.576 1.336-5.781 1.413-7.772.112-2.868-1.047-4.727-2.802-7.543-1.236-1.984-2.775-4.451-4.21-7.9-2.353-5.654-3.313-12.046-2.848-18.996.058-.879.832-1.529 1.688-1.484.873.061 1.533.82 1.475 1.699-.431 6.452.445 12.355 2.608 17.55 1.336 3.207 2.735 5.454 3.971 7.436 1.92 3.079 3.435 5.513 3.285 9.363-.089 2.294-.868 5.661-1.492 8.368-.361 1.562-.734 3.177-.77 3.771 1.58.737 5.106.659 6.321.55a1.588 1.588 0 0 1 1.621 1.017l1.179 3.096c.115.306.368.545.677.638l2.292.702c.437.135.794.451.983.872.187.419.186.899-.005 1.318-.387.849.186 1.368.734 1.654l3.172.822c.445.119.818.431 1.018.851l1.767 3.71c.586.903 1.442 1.517 2.525 1.711 2.367.42 6.017-1.135 10.259-4.393 3.239-2.487 6.182-4.608 8.994-6.483a1.579 1.579 0 0 1 2.195.448 1.6 1.6 0 0 1-.445 2.209c-2.754 1.835-5.639 3.916-8.822 6.362-4.425 3.398-8.24 5.114-11.365 5.114z"/>
+      <path d="M69.591 172a1.57 1.57 0 0 1-1.109-.457 1.6 1.6 0 0 1-.022-2.254c1.652-1.695 16.035-16.972 12.19-31.072l-.12-.495c-1.411-5.99-3.711-9.948-6.837-11.759a1.602 1.602 0 0 1-.583-2.178 1.584 1.584 0 0 1 2.164-.586c3.913 2.269 6.718 6.908 8.337 13.787l.095.387c4.224 15.489-10.075 31.162-12.984 34.146-.311.32-.72.481-1.131.481z"/>
+      <path d="M154.344 171.791c-.76 0-1.43-.55-1.561-1.328a56.467 56.467 0 0 0-11.064-25.273 1.603 1.603 0 0 1 .275-2.238 1.583 1.583 0 0 1 2.224.277 59.663 59.663 0 0 1 7.239 12.04 59.936 59.936 0 0 1 4.451 14.661 1.594 1.594 0 0 1-1.564 1.861z"/>
+    </g>
+  </symbol>
+</svg>
+
+<div class="demobar">
+  <div class="demobar-in">
+    <span class="demotag">Booking demo<span>&nbsp;· The Cuts Beauty &amp; Massage</span></span>
+    <div class="viewswitch" role="tablist" aria-label="Demo view">
+      <button role="tab" id="tab-client" data-act="view" data-view="client" aria-selected="true">Client booking</button>
+      <button role="tab" id="tab-admin" data-act="view" data-view="admin" aria-selected="false">Salon diary</button>
+    </div>
+  </div>
+</div>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+<!-- ============ CLIENT VIEW ============ -->
+<div id="view-client">
+  <header class="hero">
+    <div class="hero-arch">
+      <a class="brand" href="https://www.thecutsbeautyandmassage.co.uk/"><svg aria-hidden="true"><use href="#cuts-mark"/></svg>The Cuts Beauty &amp; Massage</a>
+      <h1>Book your treatment</h1>
+      <p class="hero-meta">
+        <span><span class="star">★</span> 4.8 · 8 reviews</span>
+        <span>11 Chestnut Grove, Balham</span>
+        <span id="open-now">Open daily 10am – 8pm</span>
+      </p>
+    </div>
+    <div class="hero-photo"></div>
+  </header>
+
+  <main class="page">
+    <div class="layout" id="layout">
+      <section class="panel" aria-live="polite">
+        <div class="panel-top" id="panel-top"></div>
+        <div id="flow"></div>
+      </section>
+      <aside class="summary" id="summary" aria-label="Your booking"></aside>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div><b>The Cuts Beauty &amp; Massage</b><br>11 Chestnut Grove, Balham, London SW12 8JA</div>
+    <div>Open every day<br>10am – 8pm</div>
+    <div><a href="tel:02073621036">020 7362 1036</a> · <a href="tel:07402151550">07402 151550</a><br><a href="mailto:thecutsbeautyandmassage@gmail.com">thecutsbeautyandmassage@gmail.com</a></div>
+  </footer>
+</div>
+
+<!-- ============ SALON DIARY VIEW ============ -->
+<div id="view-admin" hidden>
+  <main class="admin">
+    <div class="admin-head">
+      <div>
+        <p class="eyebrow">Front desk</p>
+        <h1>Salon diary</h1>
+      </div>
+      <div class="daynav">
+        <button class="ic" data-act="adm-day" data-d="-1" aria-label="Previous day"></button>
+        <span class="daylbl" id="adm-date"></span>
+        <button class="ic" data-act="adm-day" data-d="1" aria-label="Next day"></button>
+        <button class="today-btn" data-act="adm-today" id="adm-today">Today</button>
+      </div>
+    </div>
+    <div class="stats" id="adm-stats"></div>
+    <div class="diary-card">
+      <div class="diary-scroll"><div class="diary" id="adm-diary"></div></div>
+      <div class="d-legend">
+        <span><i class="t-massage"></i>Massage &amp; body</span>
+        <span><i class="t-beauty"></i>Beauty</span>
+        <span><i class="t-hair"></i>Hair</span>
+        <span><i class="online"></i>Booked online (this demo)</span>
+      </div>
+    </div>
+    <section class="online-sec">
+      <div class="online-head">
+        <h2>Online bookings</h2>
+        <button class="link" data-act="adm-reset" id="adm-reset">Clear demo bookings</button>
+      </div>
+      <div id="adm-online"></div>
+    </section>
+  </main>
+</div>
+
+<div class="mbar" id="mbar"></div>
+
+<script>
+/* ================= Data — menu, prices and durations from the Fresha listing ================= */
+const OPEN = 10 * 60, CLOSE = 20 * 60;
+const OFFPEAK_PCT = 10;
+
+const CATS = [
+  { id: 'massage',  name: 'Massage',               thumbs: true },
+  { id: 'body',     name: 'Body scrubs' },
+  { id: 'facials',  name: 'Facials' },
+  { id: 'brows',    name: 'Brows & lashes' },
+  { id: 'wax',      name: 'Waxing & threading' },
+  { id: 'hair',     name: 'Ladies’ hair' },
+  { id: 'colour',   name: 'Colour & treatments' },
+  { id: 'men',      name: 'Men' },
+  { id: 'kids',     name: 'Children' },
+  { id: 'piercing', name: 'Piercing' },
+];
+const TYPE = { massage:'massage', body:'massage', facials:'beauty', brows:'beauty', wax:'beauty', piercing:'beauty', hair:'hair', colour:'hair', men:'hair', kids:'hair' };
+
+const SERVICES = [
+  // Massage
+  { id:'thai',     cat:'massage', name:'Traditional Thai Massage', dur:60, price:65, tag:'Signature', img:'9041bf_c6320c29a2e74695b3327d2d2be2ec8c~mv2.jpg', desc:'Ancient Thai healing art combining acupressure, assisted stretching and deep massage to release tension and restore movement.' },
+  { id:'fullbody', cat:'massage', name:'Full Body Massage', dur:60, price:64, img:'9041bf_ff87cdb2701e414f941192429183733b~mv2.jpg', desc:'A head-to-toe massage for deep relaxation, easing muscle tension and leaving you calm and restored.' },
+  { id:'deep',     cat:'massage', name:'Deep Tissue Massage', dur:30, price:45, img:'9041bf_7b57139dce614a248bb3fe23c6fee500~mv2.jpg', desc:'Slow, firm pressure that works into the deeper layers of muscle – ideal for knots, tightness and persistent aches.' },
+  { id:'sport',    cat:'massage', name:'Sports Massage', dur:30, price:49, img:'9041bf_5c25682bf1fc40b59de355efba462165~mv2.jpg', desc:'Targets the muscle groups you work hardest to support recovery, ease stiffness and keep you moving well.' },
+  { id:'aroma',    cat:'massage', name:'Aromatherapy Massage', dur:30, price:58, img:'9041bf_36e5ff215ca4426bad523a423c0152d3~mv2.jpg', desc:'Gentle, flowing massage with blended essential oils to calm the mind and lift your mood.' },
+  { id:'hotoil',   cat:'massage', name:'Hot Oil Massage', dur:30, price:39, img:'9041bf_1b3c317e820642129937c8f9a52b2940~mv2.jpg', desc:'Warm, nourishing oils and soothing strokes that relax tired muscles and leave skin soft.' },
+  { id:'lymph',    cat:'massage', name:'Lymphatic Drainage Massage', dur:60, price:65, desc:'A gentle, rhythmic technique to encourage lymph flow, reduce swelling and support circulation.' },
+  { id:'hns',      cat:'massage', name:'Head, Neck & Shoulder Massage', dur:30, price:45, img:'9041bf_f988e1c33a7448129a185dec2910f078~mv2.jpg', desc:'Focused work where stress builds up most – perfect after long days at a desk.' },
+  { id:'bns',      cat:'massage', name:'Back, Neck & Shoulder Massage', dur:30, price:35, img:'9041bf_301bf3cdb1ef44cfa1f263363c3b5a8b~mv2.jpg', desc:'Eases tension across the back, neck and shoulders to restore comfort and balance.' },
+  { id:'footleg',  cat:'massage', name:'Foot & Leg Massage', dur:20, price:40, img:'9041bf_dbcb67b9a70f4d56bf54a43238216ac9~mv2.jpg', desc:'Revitalising massage for tired feet and legs, boosting circulation and easing heaviness.' },
+  { id:'indian',   cat:'massage', name:'Indian Head Massage', dur:15, price:39, img:'9041bf_58fc2946f1664ce4be4797a921d82e88~mv2.jpg', desc:'A soothing scalp, neck and shoulder massage rooted in traditional Ayurvedic technique.' },
+  { id:'bioslim',  cat:'massage', name:'Bioslimming Wrap', dur:20, price:45, desc:'Contouring treatment using cellulite-reducing oil, applied by hand and with specialist tools.' },
+  // Body
+  { id:'scrub',    cat:'body', name:'Full Body Scrub', dur:60, price:69, desc:'Full-body exfoliation that buffs away dead skin, leaving skin smooth, soft and radiant.' },
+  { id:'backscrub',cat:'body', name:'Back Scrub', dur:60, price:40, desc:'Exfoliating treatment for the back that clears away dead skin and leaves it smooth and refreshed.' },
+  // Facials
+  { id:'antiage',  cat:'facials', name:'Eberlin Anti-Age Facial', dur:60, price:65, desc:'A bespoke facial using Eberlin skincare to soften the look of fine lines and restore firmness and glow.' },
+  { id:'hydra',    cat:'facials', name:'Deep Hydration Facial with Eberlin', dur:60, price:69, desc:'An indulgent, deeply hydrating facial that nourishes and replenishes thirsty skin.' },
+  { id:'glow',     cat:'facials', name:'Deep Cleansing & Glow Facial', dur:60, price:45, desc:'A purifying cleanse and exfoliation for clearer, brighter, glowing skin.' },
+  { id:'facial',   cat:'facials', name:'Classic Facial', dur:60, price:50, desc:'A rejuvenating facial tailored to your skin, leaving it refreshed and revitalised.' },
+  { id:'teen',     cat:'facials', name:'Teen Facial', dur:60, price:40, desc:'A gentle cleansing and balancing facial designed especially for teenage skin.' },
+  // Brows & lashes
+  { id:'liftpkg',  cat:'brows', name:'Brow & Lash Lift and Tint', dur:60, price:85, tag:'Package', desc:'The full package – lift and tint for both brows and lashes for a polished, defined look.' },
+  { id:'browlift', cat:'brows', name:'Eyebrow Lift & Tint', dur:60, price:39, desc:'Lifts, sets and tints your brows for a fuller, groomed shape.' },
+  { id:'lashlift', cat:'brows', name:'Eyelash Lift & Tint', dur:60, price:39, desc:'Curls and tints your natural lashes for an open, mascara-free look.' },
+  { id:'lashtint', cat:'brows', name:'Lash Tint', dur:60, price:14, desc:'Darkens and defines your natural lashes.' },
+  { id:'browtint', cat:'brows', name:'Eyebrow Tint', dur:60, price:10, desc:'Adds depth and definition to your natural brows.' },
+  // Waxing & threading
+  { id:'browthread', cat:'wax', name:'Eyebrow Threading', dur:15, price:9, desc:'Precise brow shaping using the traditional threading technique.' },
+  { id:'lipthread',  cat:'wax', name:'Upper Lip Threading', dur:60, price:7, desc:'Quick, precise hair removal for the upper lip.' },
+  { id:'lipwax',     cat:'wax', name:'Upper Lip Wax', dur:15, price:9, desc:'Smooth, tidy results for the upper lip.' },
+  { id:'chin',       cat:'wax', name:'Chin Wax', dur:20, price:13, desc:'Removes unwanted hair from the chin area.' },
+  { id:'forehead',   cat:'wax', name:'Forehead Wax', dur:10, price:15, desc:'A neat finish around the hairline and forehead.' },
+  { id:'facewax',    cat:'wax', name:'Face Wax', dur:10, price:19, desc:'Waxing for the face for a smooth, clean finish.' },
+  { id:'underarm',   cat:'wax', name:'Underarm Wax', dur:60, price:15, desc:'Smooth underarms with a quick, simple wax.' },
+  { id:'arm',        cat:'wax', name:'Full Arm Wax', dur:60, price:20, desc:'Removes unwanted hair from the arms for smooth, hair-free skin.' },
+  { id:'bikini',     cat:'wax', name:'Bikini Line Wax', dur:60, price:20, desc:'A neat, tidy finish along the bikini line.' },
+  { id:'string',     cat:'wax', name:'String Bikini Wax', dur:60, price:20, desc:'A groomed finish shaped for smaller swimwear.' },
+  { id:'brazilian',  cat:'wax', name:'Brazilian Wax', dur:60, price:20, desc:'A smooth, tidy finish for the intimate area, leaving a small strip.' },
+  { id:'hollywood',  cat:'wax', name:'Hollywood Wax', dur:60, price:35, desc:'Complete hair removal from the intimate area.' },
+  // Ladies' hair
+  { id:'cut',      cat:'hair', name:'Haircut', dur:60, price:47, desc:'A consultation and precision cut tailored to your face shape, hair type and lifestyle.' },
+  { id:'shortcut', cat:'hair', name:'Short Hair – Cut, Wash & Blow Dry', dur:45, price:39, desc:'A fresh style that frames your features, finished with a wash and blow dry.' },
+  { id:'medcut',   cat:'hair', name:'Medium Hair – Cut, Wash & Blow Dry', dur:65, price:55, desc:'A refreshing medium-length cut followed by a luxurious wash and blow dry.' },
+  // Colour & treatments
+  { id:'colrough', cat:'colour', name:'Full Head Colour with Rough Dry', dur:80, price:40, desc:'Vibrant, all-over colour finished with a quick rough dry.' },
+  { id:'colblow',  cat:'colour', name:'Full Head Colour with Blow Dry', dur:80, price:55, desc:'Full head colour finished with a smooth, polished blow dry.' },
+  { id:'colcut',   cat:'colour', name:'Full Head Colour with Cut & Blow Dry', dur:90, price:49, desc:'All-over colour paired with a precision cut and blow dry.' },
+  { id:'roots',    cat:'colour', name:'Root Colour', dur:85, price:42, desc:'Refreshes your roots and blends seamlessly with your existing colour.' },
+  { id:'toner',    cat:'colour', name:'Toner', dur:90, price:45, desc:'Neutralises unwanted tones and enriches colour for a balanced finish.' },
+  { id:'halfhl',   cat:'colour', name:'Half Head Highlights with Finish', dur:115, price:99, desc:'Beautifully blended highlights that add depth and dimension.' },
+  { id:'balayage', cat:'colour', name:'Balayage with Finish', dur:60, price:90, from:true, desc:'Hand-painted, sun-kissed colour with a soft, natural grow-out.' },
+  { id:'keratin',  cat:'colour', name:'Keratin Treatment', dur:90, price:75, from:true, desc:'Smooths frizz and boosts shine for healthier, more manageable hair.' },
+  { id:'mask',     cat:'colour', name:'Hair Mask', dur:30, price:25, desc:'A deeply nourishing mask to revive dry or tired hair.' },
+  // Men
+  { id:'mencut',   cat:'men', name:'Men’s Haircut', dur:30, price:25, desc:'A fresh, tailored cut styled the way you like it.' },
+  { id:'clipper',  cat:'men', name:'All-Over Clipper Cut', dur:30, price:25, desc:'A sharp, uniform clipper cut with one guard all over.' },
+  { id:'menwash',  cat:'men', name:'Wash, Cut & Blow Dry', dur:60, price:29, desc:'The full service – wash, cut and finish.' },
+  // Children
+  { id:'girlsfull',cat:'kids', name:'Girls – Wash, Cut & Blow Dry', dur:45, price:15, desc:'A gentle wash, a stylish cut and a shiny blow-dry finish.' },
+  { id:'girlsdry', cat:'kids', name:'Girls – Dry Cut', dur:20, price:15, desc:'A quick, neat trim on dry hair.' },
+  { id:'girlsblow',cat:'kids', name:'Girls – Wash & Blow Dry', dur:30, price:20, desc:'A wash and blow dry for a glossy, special-occasion finish.' },
+  { id:'kidsgift', cat:'kids', name:'Children’s Haircut with Gift', dur:60, price:35, desc:'A fun haircut experience with a little gift to take home.' },
+  { id:'party',    cat:'kids', name:'Birthday Party Package', dur:120, price:35, from:true, desc:'Make their birthday special with a pamper party – wash, styling and fun with friends.' },
+  // Piercing
+  { id:'ear',      cat:'piercing', name:'Ear Piercing', dur:15, price:20, from:true, desc:'A simple, stylish ear piercing.' },
+  { id:'nose',     cat:'piercing', name:'Clip-on Nose Stud (no piercing)', dur:20, price:20, desc:'Try the look without a permanent change.' },
+];
+const SVC = Object.fromEntries(SERVICES.map(s => [s.id, s]));
+const CAT = Object.fromEntries(CATS.map(c => [c.id, c]));
+
+// Diary columns. Role names are placeholders until the salon supplies its team.
+const RESOURCES = [
+  { id:'m1', name:'Massage therapist 1', sub:'Massage & body', type:'massage' },
+  { id:'m2', name:'Massage therapist 2', sub:'Massage & body', type:'massage' },
+  { id:'b1', name:'Beauty therapist',    sub:'Facials, brows & waxing', type:'beauty' },
+  { id:'h1', name:'Hair stylist',        sub:'Cuts, colour & styling', type:'hair' },
+];
+const CLIENT_NAMES = ['Emma W.','James R.','Priya S.','Tom H.','Sophie L.','Daniel K.','Olivia M.','Hannah B.','Marcus T.','Chloe D.','Aisha N.','Ben C.','Lucy P.','Ravi G.','Grace F.','Sam O.','Mia J.','Leo A.'];
+const VENUE_IMG = 'https://images.fresha.com/locations/location-profile-images/2535870/6387011/ea6c3094-8853-4fdb-8cf3-4e605b1ceaba-TheCutsBeautyMassageinBalhamLondon-GB-England-London-Fresha.jpg?class=venue-gallery-small';
+const IMG = id => `https://static.wixstatic.com/media/${id}/v1/fill/w_200,h_200,al_c,q_80,enc_auto/${id}`;
+
+/* ================= Helpers ================= */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const round2 = n => Math.round(n * 100) / 100;
+const money = n => '£' + (Number.isInteger(n) ? n : n.toFixed(2));
+const hhmm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+const fmtDur = m => { const h = Math.floor(m / 60), r = m % 60; return h ? `${h} hr${r ? ' ' + r + ' min' : ''}` : `${r} min`; };
+const isoOf = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const dateOf = iso => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
+const addDays = (iso, n) => { const d = dateOf(iso); d.setDate(d.getDate() + n); return isoOf(d); };
+const fmtDate = (iso, o = { weekday:'short', day:'numeric', month:'short' }) => dateOf(iso).toLocaleDateString('en-GB', o);
+const LONG = { weekday:'long', day:'numeric', month:'long' };
+const todayIso = () => isoOf(new Date());
+const nowMins = () => { const n = new Date(); return n.getHours() * 60 + n.getMinutes(); };
+
+// Fresha lists every service at "save up to 10%"; modelled here as off-peak Mon–Thu before 2pm.
+const isOffPeak = (iso, start) => { const d = dateOf(iso).getDay(); return d >= 1 && d <= 4 && start < 14 * 60; };
+const priceFor = (s, off) => off ? round2(s.price * (100 - OFFPEAK_PCT) / 100) : s.price;
+
+const ic = (d, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON = {
+  plus:  ic('<path d="M12 5v14M5 12h14"/>', 16),
+  check: ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 16),
+  x:     ic('<path d="M7 7l10 10M17 7L7 17"/>', 14),
+  back:  ic('<path d="M15 5l-7 7 7 7"/>', 18),
+  left:  ic('<path d="M15 6l-6 6 6 6"/>', 16),
+  right: ic('<path d="M9 6l6 6-6 6"/>', 16),
+  cal:   ic('<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),
+  pin:   ic('<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>'),
+  card:  ic('<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/>'),
+  clock: ic('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
+  search:ic('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>', 18),
+  bigcheck: ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 34),
+};
+const MARK = '<svg aria-hidden="true"><use href="#cuts-mark"/></svg>';
+
+/* ================= Storage (bookings made in this demo) ================= */
+const KEY = 'thecuts-booking-demo-v1';
+let memStore = [];
+function loadBookings() {
+  try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : memStore; }
+  catch (e) { return memStore; }
+}
+function saveBookings(list) {
+  memStore = list;
+  try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {}
+}
+
+/* ================= Availability ================= */
+function hash(s) { let h = 1779033703 ^ s.length; for (let i = 0; i < s.length; i++) { h = Math.imul(h ^ s.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; } return h >>> 0; }
+function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+// Deterministic "existing" appointments so the diary and time grid look like a real working day
+const seedCache = new Map();
+function seeded(iso) {
+  if (seedCache.has(iso)) return seedCache.get(iso);
+  const out = [];
+  const dow = dateOf(iso).getDay(), weekend = dow === 0 || dow === 6;
+  const BUSY = { massage: .45, beauty: .3, hair: .36 };
+  RESOURCES.forEach(r => {
+    const rnd = rng(hash(iso + r.id));
+    const pool = SERVICES.filter(s => TYPE[s.cat] === r.type && s.dur <= 90);
+    const busy = BUSY[r.type] + (weekend ? .12 : 0);
+    let t = OPEN + Math.floor(rnd() * 3) * 15;
+    while (t < CLOSE - 15) {
+      if (rnd() < busy) {
+        const s = pool[Math.floor(rnd() * pool.length)];
+        const end = t + s.dur;
+        if (end > CLOSE) break;
+        out.push({ res: r.id, start: t, end, svc: s.id, client: CLIENT_NAMES[Math.floor(rnd() * CLIENT_NAMES.length)], src: 'seed' });
+        t = end + (rnd() < .6 ? 0 : 15);
+      } else t += 15 * (2 + Math.floor(rnd() * 5)); // leave usable gaps of 30–90 min
+    }
+  });
+  seedCache.set(iso, out);
+  return out;
+}
+function onlineAppts(iso) {
+  return loadBookings().filter(b => b.date === iso).flatMap(b => b.legs.map((l, i) => ({
+    ...l, client: `${b.client.first} ${(b.client.last || '')[0] || ''}.`, src: 'online', ref: b.ref, price: b.prices[i],
+  })));
+}
+const dayAppts = iso => seeded(iso).concat(onlineAppts(iso));
+
+// Fit the chosen services back to back from `start`, each with a free practitioner of the right type.
+// Consecutive treatments of the same type stay with one practitioner (no mid-visit handovers).
+function plan(iso, start, ids, appts) {
+  const walk = (i, t, legs) => {
+    if (i === ids.length) return legs;
+    const s = SVC[ids[i]], end = t + s.dur;
+    if (end > CLOSE) return null;
+    const clash = a => a.start < end && a.end > t;
+    const prev = legs[legs.length - 1];
+    const prevType = prev && TYPE[SVC[prev.svc].cat];
+    for (const r of RESOURCES) {
+      if (r.type !== TYPE[s.cat] || (prevType === r.type && prev.res !== r.id)) continue;
+      if (appts.some(a => a.res === r.id && clash(a)) || legs.some(l => l.res === r.id && clash(l))) continue;
+      const done = walk(i + 1, end, legs.concat({ res: r.id, start: t, end, svc: s.id }));
+      if (done) return done;
+    }
+    return null;
+  };
+  return walk(0, start, []);
+}
+function slotsFor(iso) {
+  if (!state.cart.length) return [];
+  const appts = dayAppts(iso), out = [];
+  const earliest = iso === todayIso() ? nowMins() + 30 : 0;
+  for (let t = OPEN; t < CLOSE; t += 15) {
+    if (t < earliest) continue;
+    if (plan(iso, t, state.cart, appts)) out.push(t);
+  }
+  return out;
+}
+function firstAvailable() {
+  for (let i = 0; i < 28; i++) { const iso = addDays(todayIso(), i); if (slotsFor(iso).length) return iso; }
+  return todayIso();
+}
+
+/* ================= Client booking flow ================= */
+const state = { step: 1, cart: [], cat: 'massage', q: '', date: null, time: null, client: { remind: true }, booking: null, errors: {} };
+let view = 'client';
+const flow = $('#flow');
+
+function totals() {
+  const svcs = state.cart.map(id => SVC[id]);
+  const dur = svcs.reduce((a, s) => a + s.dur, 0);
+  const full = svcs.reduce((a, s) => a + s.price, 0);
+  const off = state.date && state.time != null && isOffPeak(state.date, state.time);
+  const total = round2(svcs.reduce((a, s) => a + priceFor(s, off), 0));
+  return { svcs, dur, full, total, save: round2(full - total), off };
+}
+const canNext = () => state.step === 1 ? state.cart.length > 0 : state.step === 2 ? state.time != null : true;
+const nextLabel = () => state.step === 3 ? 'Confirm booking' : 'Continue';
+
+function render() {
+  $('#layout').classList.toggle('is-done', state.step === 4);
+  renderPanelTop();
+  if (state.step === 1) renderServicesStep();
+  else if (state.step === 2) renderTimeStep();
+  else if (state.step === 3) renderDetailsStep();
+  else renderDone();
+  flow.classList.remove('anim'); void flow.offsetWidth; flow.classList.add('anim');
+  renderSummary();
+  renderMbar();
+}
+
+function goStep(n) {
+  if (n >= 2 && !state.cart.length) n = 1;
+  if (n === 2 && (!state.date || !slotsFor(state.date).length)) state.date = firstAvailable();
+  if (n === 3 && state.time == null) n = 2;
+  state.step = Math.max(1, n);
+  render();
+  const top = $('#layout').getBoundingClientRect().top + scrollY - 16;
+  if (scrollY > top) window.scrollTo({ top, behavior: 'smooth' });
+}
+function next() {
+  if (!canNext()) return;
+  if (state.step < 3) goStep(state.step + 1); else confirmBooking();
+}
+
+function renderPanelTop() {
+  const el = $('#panel-top');
+  if (state.step === 4) { el.hidden = true; return; }
+  el.hidden = false;
+  const steps = ['Treatments', 'Date & time', 'Your details'];
+  el.innerHTML = (state.step > 1 ? `<button class="back" data-act="back" aria-label="Back">${ICON.back}</button>` : '') +
+    `<ol class="stepper">${steps.map((l, i) => {
+      const n = i + 1, cls = n === state.step ? 'cur' : n < state.step ? 'done' : '';
+      return `<li class="${cls}"><button data-act="goto" data-step="${n}" ${n < state.step ? '' : 'disabled'} ${n === state.step ? 'aria-current="step"' : ''}><span class="n">${n < state.step ? ICON.check : n}</span><span class="lbl">${l}</span></button></li>`;
+    }).join('')}</ol>`;
+}
+
+/* Step 1 — treatments */
+function renderServicesStep() {
+  flow.innerHTML = `
+    <div class="step-head"><h2>Choose your treatments</h2><p>Pick one or more – we’ll book them back to back.</p></div>
+    <label class="search">${ICON.search}<input id="q" type="search" placeholder="Search treatments" value="${esc(state.q)}" autocomplete="off" aria-label="Search treatments"></label>
+    <div class="chips" id="chips" role="tablist" aria-label="Treatment categories"></div>
+    <div id="svc-list"></div>`;
+  $('#q').addEventListener('input', e => { state.q = e.target.value; drawChips(); drawList(); });
+  drawChips(); drawList();
+}
+function drawChips() {
+  const searching = state.q.trim().length > 0;
+  $('#chips').innerHTML = CATS.map(c => {
+    const n = state.cart.filter(id => SVC[id].cat === c.id).length;
+    const on = !searching && c.id === state.cat;
+    return `<button class="chip" role="tab" data-act="cat" data-id="${c.id}" aria-selected="${on}">${c.name}${n ? `<span class="chip-n">${n}</span>` : ''}</button>`;
+  }).join('');
+}
+function svcCard(s) {
+  const on = state.cart.includes(s.id);
+  const thumb = CAT[s.cat].thumbs ? (s.img ? `<img class="svc-thumb" src="${IMG(s.img)}" alt="" loading="lazy">` : `<span class="svc-thumb ph">${MARK}</span>`) : '';
+  return `<button class="svc" data-act="svc" data-id="${s.id}" aria-pressed="${on}">${thumb}
+    <span class="svc-body">
+      <span class="svc-name">${esc(s.name)}${s.tag ? `<span class="svc-tag">${s.tag}</span>` : ''}</span>
+      <span class="svc-meta">${fmtDur(s.dur)} · <span class="op">${money(priceFor(s, true))} off-peak</span></span>
+      <span class="svc-desc">${esc(s.desc)}</span>
+    </span>
+    <span class="svc-side"><span class="svc-price">${s.from ? '<small>from</small>' : ''}${money(s.price)}</span><span class="svc-add" aria-hidden="true">${on ? ICON.check : ICON.plus}</span></span>
+  </button>`;
+}
+function drawList() {
+  const q = state.q.trim().toLowerCase();
+  const cats = q ? CATS : [CAT[state.cat]];
+  const html = cats.map(c => {
+    const items = SERVICES.filter(s => s.cat === c.id && (!q || (s.name + ' ' + s.desc + ' ' + c.name).toLowerCase().includes(q)));
+    return items.length ? `<div class="svc-group"><h3>${c.name}</h3>${items.map(svcCard).join('')}</div>` : '';
+  }).join('');
+  $('#svc-list').innerHTML = html || `<p class="noresults">No treatments match “${esc(state.q)}”.</p>`;
+}
+function toggleSvc(id) {
+  const i = state.cart.indexOf(id);
+  if (i > -1) state.cart.splice(i, 1); else state.cart.push(id);
+  state.time = null;
+  const on = state.cart.includes(id);
+  document.querySelectorAll(`.svc[data-id="${id}"]`).forEach(b => {
+    b.setAttribute('aria-pressed', on);
+    b.querySelector('.svc-add').innerHTML = on ? ICON.check : ICON.plus;
+  });
+  if ($('#chips')) drawChips();
+  renderSummary(); renderMbar();
+}
+
+/* Step 2 — date & time */
+function renderTimeStep() {
+  const t = totals();
+  flow.innerHTML = `
+    <div class="step-head"><h2>Pick a date &amp; time</h2><p>Start times that fit your ${fmtDur(t.dur)} visit.</p></div>
+    <div class="date-head"><span id="month-lbl"></span>
+      <div class="date-nav"><button data-act="dscroll" data-dir="-1" aria-label="Earlier dates">${ICON.left}</button><button data-act="dscroll" data-dir="1" aria-label="Later dates">${ICON.right}</button></div>
+    </div>
+    <div class="dates" id="dates"></div>
+    <p class="legend"><span class="op-dot"></span>Off-peak – save ${OFFPEAK_PCT}% Monday to Thursday before 2pm</p>
+    <div id="slots"></div>`;
+  drawDates(true); drawSlots();
+}
+function drawDates(scrollToSelected) {
+  const el = $('#dates'), start = todayIso();
+  let html = '';
+  for (let i = 0; i < 28; i++) {
+    const iso = addDays(start, i), d = dateOf(iso), n = slotsFor(iso).length, dow = d.getDay();
+    const on = iso === state.date;
+    html += `<button class="date" data-act="date" data-id="${iso}" aria-pressed="${on}" ${n ? '' : 'disabled'} aria-label="${fmtDate(iso, LONG)}${n ? '' : ', fully booked'}">
+      <span class="dw">${i === 0 ? 'Today' : d.toLocaleDateString('en-GB', { weekday:'short' })}</span><span class="dn">${d.getDate()}</span>
+      <span class="dx">${!n ? 'Full' : dow >= 1 && dow <= 4 ? '<i class="op-dot"></i>' : ''}</span></button>`;
+  }
+  el.innerHTML = html;
+  $('#month-lbl').textContent = dateOf(state.date).toLocaleDateString('en-GB', { month:'long', year:'numeric' });
+  const sel = el.querySelector('[aria-pressed="true"]');
+  if (scrollToSelected && sel) { el.style.scrollBehavior = 'auto'; el.scrollLeft = Math.max(0, sel.offsetLeft - 8); el.style.scrollBehavior = ''; }
+}
+function drawSlots() {
+  const box = $('#slots'), list = slotsFor(state.date);
+  if (state.time != null && !list.includes(state.time)) state.time = null;
+  if (!list.length) {
+    let nd = null;
+    for (let i = 1; i < 28 && !nd; i++) { const iso = addDays(state.date, i); if (slotsFor(iso).length) nd = iso; }
+    box.innerHTML = `<div class="noslots"><b>Fully booked on ${fmtDate(state.date, { weekday:'long' })}</b><p>Try another day – we’re open every day from 10am.</p>${nd ? `<button class="btn-ghost" data-act="date" data-id="${nd}">Next available: ${fmtDate(nd)}</button>` : ''}</div>`;
+    return;
+  }
+  const groups = [['Morning', 0, 720], ['Afternoon', 720, 1020], ['Evening', 1020, 1440]];
+  box.innerHTML = groups.map(([g, a, b]) => {
+    const ts = list.filter(t => t >= a && t < b);
+    if (!ts.length) return '';
+    return `<div class="slot-group"><h4>${g}</h4><div class="slots">${ts.map(t => {
+      const on = t === state.time;
+      return `<button class="slot" data-act="time" data-t="${t}" aria-pressed="${on}">${hhmm(t)}${isOffPeak(state.date, t) ? `<span class="off">−${OFFPEAK_PCT}%</span>` : ''}</button>`;
+    }).join('')}</div></div>`;
+  }).join('');
+}
+
+/* Step 3 — details */
+function renderDetailsStep() {
+  const c = state.client, e = state.errors;
+  const field = (name, label, attrs, full) => `<div class="field ${full ? 'full' : ''} ${e[name] ? 'err' : ''}">
+      <label for="f-${name}">${label}</label><input id="f-${name}" name="${name}" value="${esc(c[name])}" ${attrs} ${e[name] ? `aria-invalid="true" aria-describedby="m-${name}"` : ''}>
+      ${e[name] ? `<p class="msg" id="m-${name}">${e[name]}</p>` : ''}</div>`;
+  flow.innerHTML = `
+    <div class="step-head"><h2>Your details</h2><p>We’ll send your confirmation straight away.</p></div>
+    <form id="details" class="form" novalidate>
+      ${field('first', 'First name', 'autocomplete="given-name"')}
+      ${field('last', 'Last name', 'autocomplete="family-name"')}
+      ${field('phone', 'Mobile number', 'type="tel" inputmode="tel" autocomplete="tel" placeholder="07…"')}
+      ${field('email', 'Email', 'type="email" autocomplete="email"')}
+      <div class="field full"><label for="f-notes">Anything we should know? <span class="opt">Optional</span></label>
+        <textarea id="f-notes" name="notes" rows="3" placeholder="Preferred pressure, injuries, allergies…">${esc(c.notes)}</textarea></div>
+      <label class="check full"><input type="checkbox" name="remind" ${c.remind ? 'checked' : ''}> Text me a reminder the day before</label>
+    </form>
+    <div class="info-cards">
+      <div class="info">${ICON.pin}<div><b>11 Chestnut Grove</b><span>Balham, London SW12 8JA</span></div></div>
+      <div class="info">${ICON.card}<div><b>Pay at the salon</b><span>Card or cash on the day</span></div></div>
+      <div class="info">${ICON.clock}<div><b>Change of plans?</b><span>Please give us 24 hours’ notice</span></div></div>
+    </div>`;
+  $('#details').addEventListener('submit', ev => { ev.preventDefault(); confirmBooking(); });
+}
+function validate() {
+  const c = state.client, e = {};
+  if (!(c.first || '').trim()) e.first = 'Please enter your first name';
+  if (!(c.last || '').trim()) e.last = 'Please enter your last name';
+  if ((c.phone || '').replace(/\D/g, '').length < 10) e.phone = 'Please enter a valid mobile number';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((c.email || '').trim())) e.email = 'Please enter a valid email address';
+  state.errors = e;
+  return !Object.keys(e).length;
+}
+function makeRef() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  return 'TC-' + Array.from({ length: 5 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+}
+function confirmBooking() {
+  if (!validate()) {
+    renderDetailsStep();
+    const first = flow.querySelector('[aria-invalid="true"]');
+    if (first) first.focus();
+    return;
+  }
+  const legs = plan(state.date, state.time, state.cart, dayAppts(state.date));
+  if (!legs) { state.time = null; goStep(2); return; }
+  const t = totals();
+  const b = {
+    ref: makeRef(), created: Date.now(), date: state.date, start: state.time, end: state.time + t.dur, legs,
+    prices: legs.map(l => priceFor(SVC[l.svc], t.off)), total: t.total, saved: t.save,
+    client: { first: state.client.first.trim(), last: state.client.last.trim(), phone: state.client.phone.trim(), email: state.client.email.trim(), notes: (state.client.notes || '').trim(), remind: !!state.client.remind },
+  };
+  saveBookings(loadBookings().concat(b));
+  state.booking = b;
+  goStep(4);
+}
+
+/* Step 4 — confirmation */
+function renderDone() {
+  const b = state.booking;
+  flow.innerHTML = `<div class="done">
+    <div class="done-mark">${ICON.bigcheck}</div>
+    <p class="eyebrow">Booking confirmed · Ref ${b.ref}</p>
+    <h2>You’re booked in, ${esc(b.client.first)}</h2>
+    <p class="lead">A confirmation is on its way to <b>${esc(b.client.email)}</b>${b.client.remind ? ' and we’ll text you a reminder the day before' : ''}. We look forward to seeing you.</p>
+    <div class="done-card">
+      <div class="sum-when">${ICON.cal}<div><b>${fmtDate(b.date, LONG)}</b><span>${hhmm(b.start)} – ${hhmm(b.end)} · ${fmtDur(b.end - b.start)}</span></div></div>
+      <ul class="sum-items">${b.legs.map((l, i) => `<li><div class="nm">${esc(SVC[l.svc].name)}<small>${hhmm(l.start)} · ${fmtDur(l.end - l.start)}</small></div><span class="pr">${money(b.prices[i])}</span></li>`).join('')}</ul>
+      <div class="sum-total"><span>Total · pay at the salon</span><span>${money(b.total)}</span></div>
+      ${b.saved > 0 ? `<div class="sum-save">You saved ${money(b.saved)} booking off-peak</div>` : ''}
+    </div>
+    <div class="done-actions">
+      <button class="btn-gold" data-act="ics">Add to calendar</button>
+      <a class="btn-ghost" href="https://www.google.com/maps/search/?api=1&query=11+Chestnut+Grove+London+SW12+8JA" target="_blank" rel="noopener">${ICON.pin} Get directions</a>
+    </div>
+    <div class="done-links"><button class="link" data-act="restart">Book another treatment</button><button class="link" data-act="to-diary">See it in the salon diary →</button></div>
+    <p class="demo-note">Demo only – no real appointment has been booked. To book, call 020 7362 1036.</p>
+  </div>`;
+}
+function icsEscape(s) { return String(s).replace(/([,;\\])/g, '\\$1'); }
+function downloadIcs(b) {
+  const d = b.date.replace(/-/g, ''), t = m => hhmm(m).replace(':', '') + '00';
+  const names = b.legs.map(l => SVC[l.svc].name).join(' + ');
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//The Cuts Beauty & Massage//Booking demo//EN', 'BEGIN:VEVENT',
+    `UID:${b.ref}@thecutsbeautyandmassage.co.uk`,
+    `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '')}`,
+    `DTSTART:${d}T${t(b.start)}`, `DTEND:${d}T${t(b.end)}`,
+    `SUMMARY:${icsEscape(names)} – The Cuts Beauty & Massage`,
+    `LOCATION:${icsEscape('11 Chestnut Grove, Balham, London SW12 8JA')}`,
+    `DESCRIPTION:${icsEscape(`Booking ref ${b.ref}. To make changes call 020 7362 1036.`)}`,
+    'END:VEVENT', 'END:VCALENDAR'];
+  const url = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/calendar' }));
+  const a = Object.assign(document.createElement('a'), { href: url, download: `the-cuts-${b.ref}.ics` });
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function restart() {
+  Object.assign(state, { step: 1, cart: [], cat: 'massage', q: '', date: null, time: null, booking: null, errors: {} });
+  goStep(1);
+}
+
+/* Summary card + mobile bar */
+function renderSummary() {
+  const t = totals();
+  const when = state.step >= 2 && state.date && state.time != null
+    ? `<div class="sum-when">${ICON.cal}<div><b>${fmtDate(state.date, LONG)}</b><span>${hhmm(state.time)} – ${hhmm(state.time + t.dur)}</span></div></div>` : '';
+  const items = t.svcs.length
+    ? `<ul class="sum-items">${t.svcs.map(s => `<li><div class="nm">${esc(s.name)}<small>${fmtDur(s.dur)}</small></div><span class="pr">${s.from ? 'from ' : ''}${money(priceFor(s, t.off))}</span><button class="rm" data-act="rm" data-id="${s.id}" aria-label="Remove ${esc(s.name)}">${ICON.x}</button></li>`).join('')}</ul>`
+    : `<div class="sum-empty">No treatments selected yet</div>`;
+  $('#summary').innerHTML = `
+    <div class="sum-venue"><img src="${VENUE_IMG}" alt="" onerror="this.style.visibility='hidden'"><div><b>The Cuts Beauty &amp; Massage</b><span>★ 4.8 (8) · Balham, London</span></div></div>
+    ${when}${items}
+    <div class="sum-total"><span>Total</span><span>${money(t.total)}</span></div>
+    ${t.save > 0 ? `<div class="sum-save">Off-peak saving −${money(t.save)}</div>` : ''}
+    <button class="btn-gold" data-act="next" ${canNext() ? '' : 'disabled'}>${nextLabel()}</button>
+    <p class="sum-note">${state.step === 3 ? 'Pay at the salon · no deposit needed' : 'Instant confirmation · no payment needed to book'}</p>`;
+}
+function renderMbar() {
+  const m = $('#mbar'), show = view === 'client' && state.step < 4;
+  m.classList.toggle('show', show);
+  document.body.classList.toggle('has-mbar', show && matchMedia('(max-width:900px)').matches);
+  if (!show) return;
+  const t = totals(), n = t.svcs.length;
+  const sub = n ? `${n} treatment${n > 1 ? 's' : ''} · ${fmtDur(t.dur)}${state.step >= 2 && state.time != null ? ` · ${fmtDate(state.date)} ${hhmm(state.time)}` : ''}` : 'Choose a treatment to begin';
+  m.innerHTML = `<div class="mbar-info"><b>${money(t.total)}</b><span>${sub}</span></div><button class="btn-gold" data-act="next" ${canNext() ? '' : 'disabled'}>${nextLabel()}</button>`;
+}
+
+/* ================= Salon diary ================= */
+const admin = { date: todayIso(), flash: null };
+const PPM = 66 / 60; // px per minute, matches --hour
+
+function renderAdmin() {
+  const iso = admin.date, isToday = iso === todayIso(), now = nowMins();
+  const appts = dayAppts(iso).map(a => ({ ...a, price: a.price ?? priceFor(SVC[a.svc], isOffPeak(iso, a.start)) }));
+  const mins = appts.reduce((s, a) => s + a.end - a.start, 0);
+  const cap = RESOURCES.length * (CLOSE - OPEN);
+  const takings = round2(appts.reduce((s, a) => s + a.price, 0));
+  const onlineRefs = new Set(appts.filter(a => a.src === 'online').map(a => a.ref));
+
+  $('#adm-date').textContent = (isToday ? 'Today, ' : '') + fmtDate(iso, isToday ? { day:'numeric', month:'long' } : LONG);
+  $('#adm-today').disabled = isToday;
+  $('[data-act="adm-day"][data-d="-1"]').innerHTML = ICON.left;
+  $('[data-act="adm-day"][data-d="1"]').innerHTML = ICON.right;
+
+  $('#adm-stats').innerHTML = `
+    <div class="stat"><span>Appointments</span><b>${appts.length}</b><small>across ${RESOURCES.length} columns</small></div>
+    <div class="stat"><span>Time booked</span><b>${Math.round(mins / cap * 100)}%</b><small>${fmtDur(mins)} of ${fmtDur(cap)}</small></div>
+    <div class="stat"><span>Expected takings</span><b>${money(Math.round(takings))}</b><small>before tips &amp; retail</small></div>
+    <div class="stat hl"><span>Booked online</span><b>${onlineRefs.size}</b><small>${onlineRefs.size ? 'from this demo' : 'none yet for this day'}</small></div>`;
+
+  const hours = [];
+  for (let h = OPEN / 60; h <= CLOSE / 60; h++) {
+    const y = (h * 60 - OPEN) * PPM;
+    const tf = h * 60 === OPEN ? 'translateY(0)' : h * 60 === CLOSE ? 'translateY(-100%)' : '';
+    hours.push(`<span style="top:${y}px${tf ? ';transform:' + tf : ''}">${hhmm(h * 60)}</span>`);
+  }
+  const nowLine = isToday && now >= OPEN && now <= CLOSE ? i => `<div class="now-line${i === 0 ? ' first' : ''}" style="top:${(now - OPEN) * PPM}px"></div>` : () => '';
+  const cols = RESOURCES.map((r, i) => {
+    const blocks = appts.filter(a => a.res === r.id).sort((a, b) => a.start - b.start).map(a => {
+      const s = SVC[a.svc], dur = a.end - a.start;
+      const past = iso < todayIso() || (isToday && a.end <= now);
+      const tip = `${hhmm(a.start)}–${hhmm(a.end)} · ${s.name} · ${a.client}${a.src === 'online' ? ' · booked online ' + a.ref : ''}`;
+      const size = dur < 30 ? ' tiny' : dur < 45 ? ' short' : '';
+      return `<div class="appt t-${r.type}${a.src === 'online' ? ' online' : ''}${size}${past ? ' past' : ''}" style="top:${(a.start - OPEN) * PPM + 1}px;height:${dur * PPM - 3}px" title="${esc(tip)}">
+        <span class="a-t">${hhmm(a.start)} – ${hhmm(a.end)}</span><b>${a.src === 'online' ? '<span class="a-tag">Online</span>' : ''}${esc(s.name)}</b><span class="a-c">${size === ' short' ? hhmm(a.start) + ' · ' : ''}${esc(a.client)}</span></div>`;
+    }).join('');
+    return `<div class="d-body d-col">${blocks}${nowLine(i)}</div>`;
+  }).join('');
+  $('#adm-diary').innerHTML =
+    `<div class="d-head g"></div>${RESOURCES.map(r => `<div class="d-head"><b>${r.name}</b><span>${r.sub}</span></div>`).join('')}` +
+    `<div class="d-body d-times">${hours.join('')}</div>${cols}`;
+
+  const list = loadBookings().slice().sort((a, b) => (a.date + hhmm(a.start)).localeCompare(b.date + hhmm(b.start)));
+  $('#adm-reset').hidden = !list.length;
+  $('#adm-online').innerHTML = list.length ? list.map(b => `
+    <div class="ob${b.ref === admin.flash ? ' flash' : ''}">
+      <div class="ob-when"><b>${fmtDate(b.date)} · ${hhmm(b.start)}</b><span>${fmtDur(b.end - b.start)}</span></div>
+      <div class="ob-svc"><span>${b.ref}</span>${b.legs.map(l => esc(SVC[l.svc].name)).join(' + ')}</div>
+      <div class="ob-client">${esc(b.client.first)} ${esc(b.client.last)}<span>${esc(b.client.phone)}${b.client.notes ? ' · “' + esc(b.client.notes) + '”' : ''}</span></div>
+      <div class="ob-total">${money(b.total)}</div>
+      <div class="ob-acts"><button class="btn-sm" data-act="adm-goto" data-id="${b.date}">View day</button><button class="btn-sm del" data-act="adm-cancel" data-id="${b.ref}">Cancel</button></div>
+    </div>`).join('')
+    : `<div class="empty">No online bookings yet. Make one in <button class="link" data-act="view" data-view="client">Client booking</button> and it lands here instantly.</div>`;
+  admin.flash = null;
+}
+
+/* ================= View switching & events ================= */
+function setView(v) {
+  view = v;
+  $('#view-client').hidden = v !== 'client';
+  $('#view-admin').hidden = v !== 'admin';
+  $('#tab-client').setAttribute('aria-selected', v === 'client');
+  $('#tab-admin').setAttribute('aria-selected', v === 'admin');
+  history.replaceState(null, '', v === 'admin' ? '#diary' : location.pathname + location.search);
+  if (v === 'admin') renderAdmin(); else render();
+  renderMbar();
+  window.scrollTo(0, 0);
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b || b.disabled) return;
+  const { act, id } = b.dataset;
+  switch (act) {
+    case 'view': setView(b.dataset.view); break;
+    case 'cat': state.cat = id; state.q = ''; $('#q').value = ''; drawChips(); drawList(); break;
+    case 'svc': toggleSvc(id); break;
+    case 'rm':
+      toggleSvc(id);
+      if (!state.cart.length && state.step > 1) goStep(1);
+      else if (state.step === 2) { drawDates(); drawSlots(); renderSummary(); renderMbar(); }
+      else if (state.step === 3) goStep(2);
+      break;
+    case 'next': next(); break;
+    case 'back': goStep(state.step - 1); break;
+    case 'goto': goStep(+b.dataset.step); break;
+    case 'date': state.date = id; state.time = null; drawDates(!b.closest('#dates')); drawSlots(); renderSummary(); renderMbar(); break;
+    case 'time': state.time = +b.dataset.t; drawSlots(); renderSummary(); renderMbar(); break;
+    case 'dscroll': $('#dates').scrollBy({ left: +b.dataset.dir * 280, behavior: 'smooth' }); break;
+    case 'ics': downloadIcs(state.booking); break;
+    case 'restart': restart(); break;
+    case 'to-diary': admin.date = state.booking.date; admin.flash = state.booking.ref; setView('admin'); break;
+    case 'adm-day': admin.date = addDays(admin.date, +b.dataset.d); renderAdmin(); break;
+    case 'adm-today': admin.date = todayIso(); renderAdmin(); break;
+    case 'adm-goto': admin.date = id; renderAdmin(); $('.diary-card').scrollIntoView({ behavior: 'smooth', block: 'start' }); break;
+    case 'adm-cancel': saveBookings(loadBookings().filter(x => x.ref !== id)); renderAdmin(); break;
+    case 'adm-reset': saveBookings([]); renderAdmin(); break;
+  }
+});
+flow.addEventListener('input', e => {
+  const f = e.target;
+  if (!f.form || f.form.id !== 'details') return;
+  state.client[f.name] = f.type === 'checkbox' ? f.checked : f.value;
+  if (state.errors[f.name]) {
+    delete state.errors[f.name];
+    const wrap = f.closest('.field');
+    wrap.classList.remove('err'); f.removeAttribute('aria-invalid');
+    const msg = wrap.querySelector('.msg'); if (msg) msg.remove();
+  }
+});
+// Keep the diary live if a booking is made in another tab (handy for side-by-side demos)
+window.addEventListener('storage', e => { if (e.key === KEY && view === 'admin') renderAdmin(); });
+window.addEventListener('resize', renderMbar);
+
+/* ================= Init ================= */
+(function init() {
+  const item = `<span class="ticker-item"><span>The Cuts Beauty &amp; Massage in Balham London</span>${MARK}</span>`;
+  $('#ticker').innerHTML = item.repeat(12);
+  const m = nowMins();
+  $('#open-now').textContent = m < OPEN ? 'Opens today at 10am' : m < CLOSE ? 'Open now · until 8pm' : 'Opens tomorrow at 10am';
+  setView(location.hash === '#diary' ? 'admin' : 'client');
+})();
+</script>
+</body>
+</html>
