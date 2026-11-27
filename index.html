@@ -7,7 +7,7 @@
 <title>Book Online · The Cuts Beauty &amp; Massage</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Courgette&family=Jost:wght@300;400;500&family=Questrial&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Courgette&family=Jost:wght@300;400;500&family=Nunito+Sans:wght@300&family=Questrial&display=swap" rel="stylesheet">
 <style>
   /* The site's own menu/button typeface (uploaded to their Wix site) */
   @font-face{font-family:'Cuts Script';src:url("https://static.wixstatic.com/ufonts/43bd86_8d9a0b2d072f4ac5bfe90a2aae1c4d11/woff2/file.woff2") format("woff2");font-display:swap}
@@ -23,6 +23,7 @@
     --f-head:'Jost','Futura','Century Gothic',sans-serif;
     --f-body:'Questrial','Helvetica Neue',Arial,sans-serif;
     --f-script:'Cuts Script','Courgette',Georgia,serif;
+    --f-form:'Nunito Sans','Avenir Next','Avenir',Arial,sans-serif;
     --r-md:16px; --r-lg:24px; --r-pill:999px;
     --shadow:0 1px 2px rgba(15,25,29,.04),0 10px 30px rgba(15,25,29,.07);
     --ease:cubic-bezier(.2,.7,.2,1);
@@ -51,29 +52,12 @@
   .link{color:var(--green);text-decoration:underline;text-underline-offset:3px}
 
   /* ============ Site header (copied from thecutsbeautyandmassage.co.uk) ============ */
-  .site-header{background:var(--green)}
   .ticker{background:#fff;height:59px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;color:var(--green)}
   .ticker-track{display:inline-flex;align-items:center;animation:tick 75s linear infinite}
   .ticker-item{display:inline-flex;align-items:center;gap:20px;padding-right:20px;font-family:var(--f-body);font-size:16px}
   .ticker-item svg{width:38px;height:38px;color:var(--green);flex:none}
   @keyframes tick{to{transform:translateX(-50%)}}
   @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
-  .site-nav{position:relative;height:87px;padding-top:19px;display:flex;justify-content:center}
-  .nav-pills{display:flex;gap:8px;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:0 8px}
-  .nav-pills::-webkit-scrollbar{display:none}
-  .pill{flex:none;display:flex;align-items:center;justify-content:center;height:56px;border-radius:100px;background:var(--gold-tex);font-family:var(--f-script);font-weight:700;font-size:30px;letter-spacing:1.5px;line-height:1;color:#242323;text-decoration:none}
-  .pill:hover{text-decoration:underline}
-  .pill:nth-child(1){width:179px}
-  .pill:nth-child(2){width:223px}
-  .pill:nth-child(3){width:253px}
-  .pill:nth-child(4){width:259px}
-  .pill:nth-child(5){width:239px}
-  .burger{display:none;position:absolute;right:20px;top:11px;width:26px;height:26px;padding:2px}
-  .burger span{display:block;height:2px;background:var(--ink);margin:2px 0 7px}
-  .mnav{position:fixed;inset:0;z-index:100;background:var(--green);display:flex;flex-direction:column;align-items:center;padding-top:103px}
-  .mnav a{display:flex;align-items:center;height:56px;font-family:var(--f-head);font-size:24px;letter-spacing:0;color:var(--ink);text-decoration:none}
-  .mnav-close{position:absolute;right:20px;top:75px;width:26px;height:26px;display:grid;place-items:center;color:var(--ink)}
-  body.menu-open{overflow:hidden}
 
   /* ============ Hero: green arch over massage photo ============ */
   .hero{position:relative;overflow:hidden;background:#b39a84 url("https://static.wixstatic.com/media/9041bf_8806020915fc4ba8af21abd20ddba7a2f000.jpg") center 45%/cover no-repeat}
@@ -232,6 +216,33 @@
   .done-links{margin-top:22px;font-size:.9rem;color:var(--muted);display:flex;gap:.4rem 1.2rem;justify-content:center;flex-wrap:wrap}
   .demo-note{margin-top:18px;font-size:.76rem;color:var(--muted)}
 
+  /* Contact Us (copied from thecutsbeautyandmassage.co.uk) */
+  .contact{background:var(--gold-tex);padding:6px 0 34px}
+  .contact-in{max-width:980px;margin:0 auto;padding:0 18px 0 25px;display:grid;grid-template-columns:minmax(0,1fr) 458px;align-items:start;min-height:436px}
+  .contact-title{font-family:var(--f-script);font-weight:400;font-size:80px;letter-spacing:16px;line-height:118px;color:#fff;margin:0}
+  .contact-list{list-style:none;margin:31px 0 0;padding:0;font-family:var(--f-body);font-size:16px;color:var(--ink)}
+  .contact-list li{display:flex;align-items:center;gap:17px;height:29px}
+  .contact-list li:nth-child(2){margin-top:40px}
+  .contact-list li+li{margin-top:31px}
+  .contact-list svg{width:25px;height:25px;flex:none;fill:var(--green)}
+  .contact-list a{color:inherit;text-decoration:none}
+  .contact-list a:hover{text-decoration:underline}
+  .contact-form{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;padding:16px 18px 0;margin-top:2px;font-family:var(--f-form)}
+  .cf-field{grid-column:1/-1;margin-bottom:14px}
+  .cf-field.half{grid-column:auto}
+  .cf-field label{display:block;font-size:14px;color:var(--ink);margin-bottom:9px}
+  .cf-field label.req::after{content:" *"}
+  .cf-field input,.cf-field textarea{display:block;width:100%;height:37px;font:inherit;font-size:14px;color:#fff;background:var(--green);border:1px solid var(--ink);border-radius:0;padding:3px 3px 3px 10px}
+  .cf-field textarea{height:86px;resize:vertical;padding-top:6px}
+  .cf-field input:focus,.cf-field textarea:focus{outline:2px solid #fff;outline-offset:0}
+  .cf-foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .cf-status{font-family:var(--f-head);font-size:14px;color:var(--ink);line-height:1.5}
+  .cf-send{flex:none;width:117px;height:36px;background:#fff;border:1px solid #1A2B27;border-radius:0;font-family:var(--f-form);font-size:14px;color:var(--green);text-align:center;transition:background .15s}
+  .cf-send:hover{background:var(--green-xl)}
+  .contact-rule{border:0;border-top:1px solid var(--ink);width:calc(100% - 32px);max-width:1105px;margin:6px auto 37px}
+  .contact-map{width:calc(100% - 32px);max-width:1105px;height:484px;margin:0 auto;background:#e5e3df}
+  .contact-map iframe{display:block;width:100%;height:100%;border:0}
+
   /* Site footer (copied from thecutsbeautyandmassage.co.uk) */
   .site-footer{background:#FAFFFA;padding:17px 16px;text-align:center;font-family:var(--f-body);font-size:16px;line-height:normal;color:var(--ink)}
   .site-footer a{color:inherit;text-decoration:none}
@@ -316,11 +327,17 @@
     .ob-acts{grid-column:1/-1;justify-content:flex-start}
   }
   @media (max-width:760px){
-    /* Mobile header, as on the site: ticker, slim green bar, hamburger */
     .ticker{height:64px}
-    .site-nav{height:51px;padding-top:0}
-    .nav-pills{display:none}
-    .burger{display:block}
+    /* Contact Us stacks and centres on phones, as on the site */
+    .contact-in{grid-template-columns:minmax(0,1fr);padding:0 25px}
+    .contact-title{font-size:42px;letter-spacing:8px;text-align:center}
+    .contact-list li,.contact-list li:nth-child(2),.contact-list li+li{flex-direction:column;justify-content:center;height:auto;gap:8px;margin-top:18px;text-align:center}
+    .contact-form{grid-template-columns:minmax(0,1fr);margin-top:24px;padding:0}
+    .cf-field label{font-size:16px}
+    .cf-field input{height:39px}
+    .cf-foot{flex-direction:column-reverse;align-items:stretch}
+    .cf-send{width:100%;height:42px}
+    .contact-map{height:320px}
   }
   @media (max-width:700px){
     .info-cards{grid-template-columns:1fr}
@@ -368,25 +385,7 @@
 
 <header class="site-header">
   <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
-  <nav class="site-nav" aria-label="Main">
-    <div class="nav-pills">
-      <a class="pill" href="https://www.thecutsbeautyandmassage.co.uk/">Home</a>
-      <a class="pill" href="https://www.thecutsbeautyandmassage.co.uk/about-us">About Us</a>
-      <a class="pill" href="https://www.thecutsbeautyandmassage.co.uk/services">Our Services</a>
-      <a class="pill" href="https://www.thecutsbeautyandmassage.co.uk/gift-voucher">Gift Voucher</a>
-      <a class="pill" href="https://www.thecutsbeautyandmassage.co.uk/contact-us">Contact Us</a>
-    </div>
-    <button class="burger" data-act="menu" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
-  </nav>
 </header>
-<div class="mnav" id="mnav" hidden>
-  <button class="mnav-close" data-act="menu" aria-label="Close navigation menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
-  <a href="https://www.thecutsbeautyandmassage.co.uk/">Home</a>
-  <a href="https://www.thecutsbeautyandmassage.co.uk/about-us">About Us</a>
-  <a href="https://www.thecutsbeautyandmassage.co.uk/services">Our Services</a>
-  <a href="https://www.thecutsbeautyandmassage.co.uk/gift-voucher">Gift Voucher</a>
-  <a href="https://www.thecutsbeautyandmassage.co.uk/contact-us">Contact Us</a>
-</div>
 
 <!-- ============ CLIENT VIEW ============ -->
 <div id="view-client">
@@ -412,6 +411,30 @@
       <aside class="summary" id="summary" aria-label="Your booking"></aside>
     </div>
   </main>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="contact-in">
+      <div>
+        <h2 class="contact-title" id="contact-title">Contact Us</h2>
+        <ul class="contact-list">
+          <li><svg viewBox="53.5 36.5 93 127" aria-hidden="true"><path d="M99.999 163.5l-3.25-3.895C94.986 157.487 53.5 107.468 53.5 82.916 53.5 57.323 74.359 36.5 99.999 36.5c25.644 0 46.501 20.823 46.501 46.416 0 24.551-41.483 74.571-43.252 76.688l-3.249 3.896zm0-118.56c-20.978 0-38.046 17.036-38.046 37.977 0 16.359 25.019 51.015 38.046 67.305 13.029-16.29 38.048-50.946 38.048-67.305 0-20.942-17.068-37.977-38.048-37.977z"/><path d="M99.999 101.658c-10.351 0-18.775-8.407-18.775-18.741 0-10.335 8.424-18.743 18.775-18.743 10.353 0 18.777 8.408 18.777 18.743 0 10.333-8.424 18.741-18.777 18.741zm0-29.046c-5.69 0-10.32 4.621-10.32 10.304 0 5.68 4.63 10.303 10.32 10.303 5.692 0 10.324-4.622 10.324-10.303 0-5.682-4.632-10.304-10.324-10.304z"/></svg><span>11 Chestnut Grove, London SW12 8JA</span></li>
+          <li><svg viewBox="31.5 49 137.001 102.001" aria-hidden="true"><path d="M146.346 119.896c-1.285-.253-2.562-.499-3.821-.744l-1.769-.344v13.64c0 5.595-4.586 10.146-10.224 10.146H69.468c-5.637 0-10.224-4.552-10.224-10.146v-13.64c-.577.111-1.148.223-1.737.338-1.269.246-2.556.496-3.856.751-.958.187-1.92.313-2.88.399v12.153c0 10.23 8.387 18.552 18.696 18.552h61.064c10.308 0 18.695-8.322 18.695-18.552v-12.153a28.189 28.189 0 0 1-2.88-.4z"/><path d="M100.001 57.406c37.969.001 55.334 12.657 58.411 22.416 2.698 8.556 1.369 15.098.684 16.796-.614 1.523-2.671 5.781-7.478 5.781a9.155 9.155 0 0 1-1.759-.178c-8.655-1.694-16.886-3.211-22.064-4.67-1.753-.492-5.556-3.055-5.815-7.382-.221-3.732.854-5.771.344-8.15-.356-1.635-1.855-4.592-5.648-5.941-4.528-1.61-8.827-2.355-16.675-2.419-7.848.065-12.147.809-16.678 2.419-3.789 1.349-5.29 4.308-5.646 5.94-.511 2.379.565 4.417.345 8.151-.263 4.329-4.062 6.889-5.817 7.382-5.177 1.459-13.406 2.975-22.064 4.67a9.07 9.07 0 0 1-1.76.178c-4.803 0-6.864-4.258-7.48-5.78-.683-1.7-2.012-8.241.686-16.797 3.079-9.759 20.441-22.416 58.414-22.416zm0-8.406c-18.487 0-33.921 2.803-45.873 8.335-10.817 5.006-18.143 12.1-20.625 19.976-3.291 10.431-1.845 19.001-.472 22.421 2.806 6.941 8.541 11.074 15.349 11.074 1.114 0 2.257-.114 3.399-.336 1.304-.256 2.595-.507 3.869-.753 7.269-1.412 14.134-2.745 18.87-4.079 5.447-1.528 11.495-7.294 11.96-14.965.156-2.648-.125-4.653-.33-6.117l-.072-.523c.033-.012.069-.027.107-.04 3.293-1.171 6.616-1.863 13.818-1.926 7.201.063 10.522.756 13.818 1.928.038.013.073.027.104.04a44.97 44.97 0 0 1-.071.519c-.204 1.466-.486 3.475-.33 6.111.463 7.675 6.508 13.442 11.962 14.976 4.74 1.335 11.619 2.669 18.902 4.082 1.263.245 2.543.494 3.833.748a17.8 17.8 0 0 0 3.4.336c6.814 0 12.55-4.137 15.344-11.064 1.378-3.422 2.828-11.993-.465-22.431-2.485-7.875-9.808-14.969-20.626-19.976C133.92 51.805 118.487 49 100.001 49z"/></svg><a href="tel:02073621036">02073621036</a></li>
+          <li><svg viewBox="38.999 39 122.001 122" aria-hidden="true"><path d="M66.248 47.383c2.234 0 4.783.813 6.746 3.742 5.289 7.88 10.39 15.304 13.215 20.359.956 1.715 1.884 6.569-1.238 10.083-2.696 3.029-5.074 3.772-6.511 5.984-.985 1.524-2.11 4.931-.259 8.848 2.213 4.678 4.913 8.52 10.838 14.54 6.018 5.917 9.859 8.615 14.546 10.829 1.53.722 2.984.99 4.276.99 2.019 0 3.647-.651 4.573-1.249 2.213-1.434 2.958-3.812 5.989-6.507 1.827-1.621 4.014-2.15 5.935-2.15 1.779 0 3.33.454 4.152.916 5.057 2.82 12.484 7.919 20.372 13.203 5.532 3.707 3.515 9.499 2.736 11.32-.783 1.821-4.788 7.847-13.4 12.352-2.37 1.239-5.497 1.974-9.288 1.974-11.935 0-30.424-7.304-52.356-29.225-28.895-28.88-32.402-51.787-27.261-61.607 4.506-8.61 10.536-12.613 12.36-13.392.854-.368 2.589-1.01 4.575-1.01zm0-8.383c-3.278 0-6.106.923-7.9 1.699C54.8 42.211 47.294 47.555 41.88 57.9c-6.765 12.922-3.295 39.381 28.762 71.419C98.22 156.883 118.998 161 128.929 161c5.024 0 9.457-.987 13.175-2.93 10.331-5.404 15.687-12.899 17.222-16.475 3.579-8.37 1.312-16.839-5.772-21.589-1.216-.813-2.421-1.623-3.606-2.42-6.566-4.414-12.769-8.585-17.35-11.141-2.239-1.252-5.244-1.975-8.238-1.977-4.382 0-8.36 1.473-11.504 4.264-2.088 1.855-3.389 3.574-4.34 4.827-.196.259-.44.582-.628.813h-.027c-.197 0-.43-.062-.694-.187-3.482-1.644-6.597-3.675-12.199-9.178-5.508-5.6-7.54-8.714-9.185-12.193-.152-.321-.191-.558-.189-.718.231-.188.557-.433.817-.63 1.255-.95 2.973-2.249 4.826-4.33 5.306-5.974 5.143-14.623 2.3-19.731-2.579-4.614-6.782-10.857-11.234-17.465-.772-1.148-1.557-2.312-2.346-3.487C76.736 41.648 71.866 39 66.248 39z"/></svg><a href="tel:07402151550">07402151550</a></li>
+          <li><svg viewBox="35 56 130 88" aria-hidden="true"><path d="M35 56v88h130V56H35zm64.879 58.87L49.15 64.499h101.455L99.879 114.87zM72.191 99.311l-28.755 30.025V70.757l28.755 28.554zm6.009 5.967l21.679 21.525 21.677-21.525 28.93 30.224H49.254L78.2 105.278zm49.364-5.967l29-28.796v59.092l-29-30.296z"/></svg><a href="mailto:thecutsbeautyandmassage@gmail.com">thecutsbeautyandmassage@gmail.com</a></li>
+        </ul>
+      </div>
+      <form class="contact-form" id="contact-form" novalidate>
+        <div class="cf-field half"><label for="cf-first">First Name</label><input id="cf-first" name="first" autocomplete="given-name"></div>
+        <div class="cf-field half"><label for="cf-last">Last Name</label><input id="cf-last" name="last" autocomplete="family-name"></div>
+        <div class="cf-field"><label for="cf-email" class="req">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="cf-field"><label for="cf-phone" class="req">Phone Number</label><input id="cf-phone" name="phone" type="tel" autocomplete="tel" required></div>
+        <div class="cf-field"><label for="cf-msg">Message</label><textarea id="cf-msg" name="message"></textarea></div>
+        <div class="cf-foot"><p class="cf-status" id="cf-status" role="status"></p><button class="cf-send" type="submit">Send</button></div>
+      </form>
+    </div>
+    <hr class="contact-rule">
+    <div class="contact-map"><iframe title="Google Maps" src="https://maps.google.com/maps?q=The%20Cuts%20Beauty%20%26%20Massage%2C%2011%20Chestnut%20Grove%2C%20London%20SW12%208JA&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </section>
 </div>
 
 <!-- ============ SALON DIARY VIEW ============ -->
@@ -1033,7 +1056,6 @@ document.addEventListener('click', e => {
   if (!b || b.disabled) return;
   const { act, id } = b.dataset;
   switch (act) {
-    case 'menu': setMenu($('#mnav').hidden); break;
     case 'view': setView(b.dataset.view); break;
     case 'cat': state.cat = id; state.q = ''; $('#q').value = ''; drawChips(); drawList(); break;
     case 'svc': toggleSvc(id); break;
@@ -1076,14 +1098,15 @@ window.addEventListener('resize', renderMbar);
 // The diary has no on-page switch; it opens from the confirmation screen or by adding #diary to the URL
 window.addEventListener('hashchange', () => setView(location.hash === '#diary' ? 'admin' : 'client'));
 
-/* Mobile menu */
-function setMenu(open) {
-  $('#mnav').hidden = !open;
-  document.body.classList.toggle('menu-open', open);
-  $('.burger').setAttribute('aria-expanded', open);
-  (open ? $('.mnav-close') : $('.burger')).focus();
-}
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#mnav').hidden) setMenu(false); });
+/* Contact form — copies the site's form; in the demo nothing is sent */
+$('#contact-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, status = $('#cf-status');
+  const bad = [...f.querySelectorAll('[required]')].find(i => !i.value.trim() || (i.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value.trim())));
+  if (bad) { status.textContent = 'Please fill in the required fields.'; bad.focus(); return; }
+  f.reset();
+  status.textContent = 'Thanks for submitting! (Demo only – this form doesn’t send messages.)';
+});
 
 /* ================= Init ================= */
 (function init() {
